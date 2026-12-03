@@ -85,7 +85,7 @@ export const translations = {
         label: 'Base Técnica',
         value: 'Telecom & Redes'
       },
-      p1: 'Actualmente soy estudiante de último año de Ingeniería en Informática en',
+      p1: 'Ingeniero en Informática del Instituto Profesional',
       p1End: ', con una visión integral del desarrollo: creo firmemente que el buen código no solo debe ser funcional, sino también seguro, escalable y capaz de generar un impacto real en los usuarios.',
       p2Start: 'Mi perfil técnico se enfoca fuertemente en la ',
       p2Highlight: 'calidad de software y el Desarrollo Web',
@@ -204,7 +204,7 @@ export const translations = {
         label: 'Foundation',
         value: 'Telecom & Networking'
       },
-      p1: 'Currently a final-year Computer Engineering student at',
+      p1: 'Computer Engineer graduated from Instituto Profesional',
       p1End: ', with a holistic vision of development: I firmly believe that good code should not only be functional, but also secure, scalable, and capable of making a real impact on users.',
       p2Start: 'My technical profile is strongly focused on ',
       p2Highlight: 'software quality and Web Development',
