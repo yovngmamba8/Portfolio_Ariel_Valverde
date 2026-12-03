@@ -11,6 +11,11 @@ const projects = [
     category: "DESTACADO · FULL STACK · AI · QA",
     accentVariant: "qa" as const,
     colSpan: "md:col-span-6",
+    logo: {
+      src: "/projects/senatext-logo.jpg",
+      alt: "Logo de SeñaText",
+      variant: "light" as const,
+    },
     techs: [
       { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
       { name: "FastAPI", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" },
@@ -34,7 +39,12 @@ const projects = [
     descriptionKey: "projects.encintadosGabriela.description",
     category: "FULL STACK · CLOUDFLARE",
     accentVariant: "cloud" as const,
-    colSpan: "md:col-span-3",
+    colSpan: "md:col-span-6",
+    logo: {
+      src: "/projects/encintados-logo.jpg",
+      alt: "Logo de Encintados Gabriela Studio",
+      variant: "light" as const,
+    },
     techs: [
       { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
       { name: "TypeScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" },
@@ -49,14 +59,19 @@ const projects = [
     liveLabelKey: "projects.encintadosGabriela.linkLive",
   },
   {
-    title: "Finanzas Personales - PWA",
+    title: "Finanzas Personales - PWA (Demo)",
     titleKey: "projects.finance.title",
     description:
-      "App de control financiero personal con autenticación, dashboard con resumen mensual, gestión de transacciones y sistema de categorías. PWA instalable en iOS/Android.",
+      "App de control financiero personal actualmente en fase de demo (no es la versión final). Incluye autenticación, dashboard con resumen mensual, gestión de transacciones y sistema de categorías en formato PWA instalable en iOS/Android.",
     descriptionKey: "projects.finance.description",
-    category: "FULL STACK · SUPABASE",
+    category: "DEMO · FULL STACK · SUPABASE",
     accentVariant: "cloud" as const,
-    colSpan: "md:col-span-3",
+    colSpan: "md:col-span-6",
+    logo: {
+      src: "/projects/finanzas-logo.webp",
+      alt: "Logo de Finanzas Personales PWA",
+      variant: "dark-fill" as const,
+    },
     techs: [
       { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
       { name: "Supabase", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" },
@@ -67,7 +82,7 @@ const projects = [
     githubLabel: "Ver código en GitHub",
     githubLabelKey: "projects.finance.linkGithub",
     liveUrl: "https://finanzas-app-two-kappa.vercel.app",
-    liveLabel: "Ver App",
+    liveLabel: "Ver Demo",
     liveLabelKey: "projects.finance.linkLive",
   },
   {

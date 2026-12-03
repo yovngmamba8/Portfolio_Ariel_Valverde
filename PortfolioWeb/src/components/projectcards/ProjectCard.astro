@@ -7,6 +7,12 @@ interface TechItem {
   lightBg?: boolean;
 }
 
+interface LogoConfig {
+  src: string;
+  alt: string;
+  variant?: "light" | "dark-fill";
+}
+
 interface Props {
   title: string;
   titleKey: string;
@@ -15,6 +21,7 @@ interface Props {
   category: string;
   accentVariant?: "cloud" | "qa" | "default";
   colSpan?: string;
+  logo?: LogoConfig;
   techs: TechItem[];
   githubUrl: string;
   githubLabel: string;
@@ -32,6 +39,7 @@ const {
   category,
   accentVariant = "default",
   colSpan = "md:col-span-3",
+  logo,
   techs,
   githubUrl,
   githubLabel,
@@ -48,72 +56,93 @@ const badgeClasses =
 ---
 
 <article
-  class={`${colSpan} flex flex-col bg-bg-card border border-border rounded-2xl p-6 hover:-translate-y-1 hover:bg-bg-card-hover hover:border-border-hover transition-all duration-200 shadow-sm hover:shadow-lg`}
+  class={`${colSpan} group flex ${logo ? "flex-col md:flex-row overflow-hidden" : "flex-col p-6"} bg-bg-card border border-border rounded-2xl hover:-translate-y-1 hover:bg-bg-card-hover hover:border-border-hover transition-all duration-200 shadow-sm hover:shadow-lg`}
 >
-  <div class="flex items-center justify-between gap-2 mb-4">
-    <span class={`inline-flex items-center px-2.5 py-1 rounded-md border font-mono text-[11px] font-medium tracking-wide ${badgeClasses}`}>
-      {category}
-    </span>
-    {liveUrl && (
-      <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-accent-qa">
-        <span class="w-1.5 h-1.5 rounded-full bg-accent-qa"></span>
-        LIVE
-      </span>
-    )}
-  </div>
-
-  <h3 class="text-xl font-bold text-text-primary tracking-tight mb-2" data-i18n={titleKey}>
-    {title}
-  </h3>
-
-  <p class="text-text-secondary text-sm leading-relaxed mb-6 flex-1" data-i18n={descriptionKey}>
-    {description}
-  </p>
-
-  <div class="flex flex-wrap items-center gap-2 mb-6">
-    {techs.map((tech) => (
-      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-bg-body border border-border text-xs text-text-secondary font-medium">
-        <img
-          src={tech.icon}
-          alt={tech.name}
-          width="14"
-          height="14"
-          loading="lazy"
-          class={`w-3.5 h-3.5 object-contain ${tech.lightBg ? "bg-white rounded-xs p-0.5" : ""}`}
-        />
-        {tech.name}
-      </span>
-    ))}
-  </div>
-
-  <div class="flex flex-wrap items-center gap-4 pt-4 border-t border-border mt-auto">
-    <a
-      href={githubUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="inline-flex items-center gap-2 text-sm font-medium text-text-primary hover:text-accent transition-colors duration-150 cursor-pointer"
+  {logo && (
+    <div
+      class={`w-full md:w-64 lg:w-72 shrink-0 aspect-square flex items-center justify-center overflow-hidden border-b md:border-b-0 md:border-r border-border ${
+        logo.variant === "dark-fill" ? "bg-[#0b1320]" : "bg-white"
+      }`}
     >
-      <GitHubIcon class="w-4 h-4" />
-      <span data-i18n={githubLabelKey}>{githubLabel}</span>
-    </a>
+      <img
+        src={logo.src}
+        alt={logo.alt}
+        loading="lazy"
+        class={
+          logo.variant === "dark-fill"
+            ? "w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            : "w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-300"
+        }
+      />
+    </div>
+  )}
 
-    {liveUrl && liveLabel && liveLabelKey && (
+  <div class={logo ? "flex flex-col flex-1 p-6 sm:p-7" : "flex flex-col flex-1"}>
+    <div class="flex items-center justify-between gap-2 mb-4">
+      <span class={`inline-flex items-center px-2.5 py-1 rounded-md border font-mono text-[11px] font-medium tracking-wide ${badgeClasses}`}>
+        {category}
+      </span>
+      {liveUrl && (
+        <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-accent-qa">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent-qa"></span>
+          LIVE
+        </span>
+      )}
+    </div>
+
+    <h3 class="text-xl sm:text-2xl font-bold text-text-primary tracking-tight mb-2" data-i18n={titleKey}>
+      {title}
+    </h3>
+
+    <p class="text-text-secondary text-sm leading-relaxed mb-6 flex-1" data-i18n={descriptionKey}>
+      {description}
+    </p>
+
+    <div class="flex flex-wrap items-center gap-2 mb-6">
+      {techs.map((tech) => (
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-bg-body border border-border text-xs text-text-secondary font-medium">
+          <img
+            src={tech.icon}
+            alt={tech.name}
+            width="14"
+            height="14"
+            loading="lazy"
+            class={`w-3.5 h-3.5 object-contain ${tech.lightBg ? "bg-white rounded-xs p-0.5" : ""}`}
+          />
+          {tech.name}
+        </span>
+      ))}
+    </div>
+
+    <div class="flex flex-wrap items-center gap-4 pt-4 border-t border-border mt-auto">
       <a
-        href={liveUrl}
+        href={githubUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover transition-colors duration-150 cursor-pointer ml-auto"
+        class="inline-flex items-center gap-2 text-sm font-medium text-text-primary hover:text-accent transition-colors duration-150 cursor-pointer"
       >
-        <span data-i18n={liveLabelKey}>{liveLabel}</span>
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-          ></path>
-        </svg>
+        <GitHubIcon class="w-4 h-4" />
+        <span data-i18n={githubLabelKey}>{githubLabel}</span>
       </a>
-    )}
+
+      {liveUrl && liveLabel && liveLabelKey && (
+        <a
+          href={liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover transition-colors duration-150 cursor-pointer ml-auto"
+        >
+          <span data-i18n={liveLabelKey}>{liveLabel}</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+            ></path>
+          </svg>
+        </a>
+      )}
+    </div>
   </div>
 </article>

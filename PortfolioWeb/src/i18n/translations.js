@@ -58,10 +58,10 @@ export const translations = {
         link: 'Ver código en GitHub'
       },
       finance: {
-        title: 'Finanzas Personales - PWA',
-        description: 'App de control financiero personal con autenticación, dashboard con resumen mensual, gestión de transacciones y sistema de categorías. PWA instalable en iOS/Android.',
+        title: 'Finanzas Personales - PWA (Demo)',
+        description: 'App de control financiero personal actualmente en fase de demo (no es la versión final). Incluye autenticación, dashboard con resumen mensual, gestión de transacciones y sistema de categorías en formato PWA instalable en iOS/Android.',
         linkGithub: 'Ver código en GitHub',
-        linkLive: 'Ver App'
+        linkLive: 'Ver Demo'
       },
       encintadosGabriela: {
         title: 'Encintados Gabriela Studio',
@@ -177,10 +177,10 @@ export const translations = {
         link: 'View code on GitHub'
       },
       finance: {
-        title: 'Personal Finance - PWA',
-        description: 'Personal financial management app with authentication, monthly summary dashboard, transaction management, and category system. Installable PWA for iOS/Android.',
+        title: 'Personal Finance - PWA (Demo)',
+        description: 'Personal financial management app currently in demo phase (not the final version). Features authentication, monthly summary dashboard, transaction management, and category system as an installable PWA for iOS/Android.',
         linkGithub: 'View code on GitHub',
-        linkLive: 'View Live App'
+        linkLive: 'View Demo'
       },
       encintadosGabriela: {
         title: 'Encintados Gabriela Studio',
