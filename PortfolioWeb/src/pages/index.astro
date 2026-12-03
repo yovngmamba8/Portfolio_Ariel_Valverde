@@ -1,27 +1,41 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import "../global.css";
-
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
+import TechStack from "../components/TechStack.astro";
 import Projects from "../components/Projects.astro";
 import AboutMe from "../components/AboutMe.astro";
 import Experience from "../components/Experience.astro";
 import Footer from "../components/Footer.astro";
 ---
 
-<Layout title="Ariel Valverde | Desarrollador Web Full Stack & QA">
+<Layout title="Ariel Valverde | Ingeniero en Informática · Full Stack, QA & Cloud">
   <Header />
 
-  <main class="px-6 py-10 md:px-12 md:py-12">
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 space-y-24">
     <Hero />
+    <TechStack />
     <Projects />
 
-    <section class="mt-20" id="sobre-mi">
-      <h2 class="text-3xl font-bold text-text-primary mb-6" data-i18n="about.title">Sobre Mí & Trayectoria</h2>
-      <div class="grid md:grid-cols-2 gap-12">
-        <AboutMe />
-        <Experience />
+    <section id="sobre-mi" class="scroll-mt-24">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-accent" data-i18n="about.eyebrow">
+          // perfil & trayectoria
+        </span>
+        <h2
+          class="text-3xl sm:text-4xl font-bold text-text-primary tracking-tight mt-2"
+          data-i18n="about.title"
+        >
+          Sobre Mí & Trayectoria
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7">
+          <AboutMe />
+        </div>
+        <div class="lg:col-span-5">
+          <Experience />
+        </div>
       </div>
     </section>
   </main>

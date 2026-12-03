@@ -1,52 +1,90 @@
-<div class="flex flex-wrap items-center gap-5 pt-4">
-  <div class="flex flex-wrap items-center gap-3">
-    <img
-      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
-      alt="JavaScript"
-      title="JavaScript"
-      class="w-10 h-10 rounded-lg opacity-70 hover:opacity-100 hover:scale-110 hover:-translate-y-1 transition-all duration-300"
-    />
-    <img
-      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg"
-      alt="TypeScript"
-      title="TypeScript"
-      class="w-10 h-10 rounded-lg opacity-70 hover:opacity-100 hover:scale-110 hover:-translate-y-1 transition-all duration-300"
-    />
-    <img
-      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
-      alt="React"
-      title="React"
-      class="w-10 h-10 opacity-70 hover:opacity-100 hover:scale-110 hover:-translate-y-1 transition-all duration-300"
-    />
-    <img
-      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
-      alt="Python"
-      title="Python"
-      class="w-10 h-10 opacity-70 hover:opacity-100 hover:scale-110 hover:-translate-y-1 transition-all duration-300"
-    />
-    <img
-      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg"
-      alt="Node.js"
-      title="Node.js"
-      class="w-10 h-10 opacity-70 hover:opacity-100 hover:scale-110 hover:-translate-y-1 transition-all duration-300"
-    />
-    <img
-      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg"
-      alt="Tailwind CSS"
-      title="Tailwind CSS"
-      class="w-10 h-10 opacity-70 hover:opacity-100 hover:scale-110 hover:-translate-y-1 transition-all duration-300"
-    />
-    <img
-      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/selenium/selenium-original.svg"
-      alt="Selenium WebDriver"
-      title="Selenium WebDriver"
-      class="w-10 h-10 opacity-70 hover:opacity-100 hover:scale-110 hover:-translate-y-1 transition-all duration-300"
-    />
-    <img
-      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg"
-      alt="Git"
-      title="Git"
-      class="w-10 h-10 opacity-70 hover:opacity-100 hover:scale-110 hover:-translate-y-1 transition-all duration-300"
-    />
+---
+const pillars = [
+  {
+    id: "fullstack",
+    eyebrowKey: "stack.fullstack.eyebrow",
+    eyebrow: "01 // FULL STACK",
+    titleKey: "stack.fullstack.title",
+    title: "Desarrollo Web & APIs",
+    accent: "text-accent",
+    items: [
+      { name: "TypeScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" },
+      { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
+      { name: "Astro", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/astro/astro-original.svg", lightBg: true },
+      { name: "Node.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" },
+      { name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" },
+      { name: "Django", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg", lightBg: true },
+      { name: "Tailwind CSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
+    ],
+  },
+  {
+    id: "qa",
+    eyebrowKey: "stack.qa.eyebrow",
+    eyebrow: "02 // QA & TESTING",
+    titleKey: "stack.qa.title",
+    title: "Calidad & Automatización",
+    accent: "text-accent-qa",
+    items: [
+      { name: "Selenium", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/selenium/selenium-original.svg" },
+      { name: "Pytest", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytest/pytest-plain.svg" },
+      { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
+    ],
+  },
+  {
+    id: "cloud",
+    eyebrowKey: "stack.cloud.eyebrow",
+    eyebrow: "03 // CLOUD & INFRA",
+    titleKey: "stack.cloud.title",
+    title: "Despliegue & Redes",
+    accent: "text-accent",
+    items: [
+      { name: "Supabase", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" },
+      { name: "Cloudflare", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cloudflare/cloudflare-original.svg" },
+      { name: "Vercel", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg", lightBg: true },
+      { name: "Git", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" },
+    ],
+  },
+];
+---
+
+<section id="stack" class="scroll-mt-24">
+  <div class="mb-6">
+    <span class="font-mono text-xs uppercase tracking-widest text-accent" data-i18n="stack.eyebrow">
+      // stack técnico
+    </span>
+    <h2 class="text-2xl sm:text-3xl font-bold text-text-primary tracking-tight mt-1" data-i18n="stack.title">
+      Especialización por Pilares
+    </h2>
   </div>
-</div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    {pillars.map((pillar) => (
+      <div class="bg-bg-card border border-border rounded-2xl p-6 hover:border-border-hover transition-colors duration-200 flex flex-col justify-between gap-5">
+        <div>
+          <span class={`font-mono text-xs font-medium tracking-wider ${pillar.accent}`} data-i18n={pillar.eyebrowKey}>
+            {pillar.eyebrow}
+          </span>
+          <h3 class="text-lg font-semibold text-text-primary mt-1" data-i18n={pillar.titleKey}>
+            {pillar.title}
+          </h3>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          {pillar.items.map((tech) => (
+            <span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-bg-body border border-border text-xs font-medium text-text-secondary">
+              <img
+                src={tech.icon}
+                alt={tech.name}
+                width="16"
+                height="16"
+                loading="lazy"
+                class={`w-4 h-4 object-contain ${tech.lightBg ? "bg-white rounded-xs p-0.5" : ""}`}
+              />
+              {tech.name}
+            </span>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,83 +1,91 @@
 ---
 import { Image } from "astro:assets";
 import FotoPortfolio from "../assets/FotoPortfolio.png";
-import TechStack from "./TechStack.astro";
-
 import GitHubIcon from "./icons/GitHubIcon.astro";
 ---
 
-<section class="flex flex-col md:flex-row items-center justify-between gap-12">
-  <div class="flex-1 space-y-6 text-left">
-    <div class="flex items-center gap-6 pt-4">
-      <p
-        class="text-3xl font-medium text-text-secondary m-0"
-        data-i18n="hero.greeting"
-      >
-        Hola, soy Ariel Valverde 👋
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pt-4">
+  <div class="lg:col-span-7 space-y-6 text-left">
+    <!-- Status badge -->
+    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-bg-card border border-border text-xs font-mono text-text-secondary">
+      <span class="w-2 h-2 rounded-full bg-accent-qa"></span>
+      <span data-i18n="hero.badge">Disponible · Full Stack · QA · Cloud</span>
+    </div>
+
+    <!-- Saludo + Titular limpio (sin componentes anidados dentro del h1) -->
+    <div class="space-y-2">
+      <p class="text-base sm:text-lg font-medium text-text-secondary" data-i18n="hero.greeting">
+        Hola, soy Ariel Valverde
       </p>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-text-primary leading-[1.08]">
+        <span data-i18n="hero.titleLine1">Ingeniero en Informática</span>
+        <span class="block text-accent mt-1" data-i18n="hero.titleAccent">
+          Full Stack, QA & Cloud
+        </span>
+      </h1>
+    </div>
+
+    <p class="text-base sm:text-lg text-text-secondary max-w-2xl leading-relaxed">
+      <span data-i18n="hero.description">
+        Diseño y construyo aplicaciones web modernas con foco en arquitectura escalable,
+      </span>{" "}
+      <span data-i18n="hero.descriptionEnd">
+        aseguramiento de calidad automatizado (QA) y despliegues en la nube. Combinando código limpio, rendimiento y visión de producto.
+      </span>
+    </p>
+
+    <!-- Acciones principales -->
+    <div class="flex flex-wrap items-center gap-3 pt-2">
+      <a
+        href="/CV_Ariel_Valverde.pdf"
+        download
+        class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-accent hover:bg-accent-hover rounded-lg transition-colors duration-200 cursor-pointer shadow-sm"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"
+          ></path>
+        </svg>
+        <span data-i18n="hero.downloadCV">Descargar CV</span>
+      </a>
+
+      <a
+        href="#proyectos"
+        class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-text-primary bg-bg-card border border-border hover:bg-bg-card-hover hover:border-border-hover rounded-lg transition-colors duration-200 cursor-pointer"
+      >
+        <span data-i18n="hero.viewProjects">Ver Proyectos</span>
+        <svg class="w-4 h-4 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+        </svg>
+      </a>
+
       <a
         href="https://github.com/yovngmamba8"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="GitHub"
+        aria-label="GitHub de Ariel Valverde"
+        class="inline-flex items-center justify-center p-2.5 rounded-lg bg-bg-card border border-border text-text-secondary hover:text-accent hover:border-border-hover transition-colors duration-200 cursor-pointer"
       >
-        <GitHubIcon
-          class="w-8 h-8 text-text-secondary hover:text-accent transition-colors duration-300"
-        />
+        <GitHubIcon class="w-5 h-5" />
       </a>
     </div>
-
-    <h1
-      class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-text-primary leading-tight"
-    >
-      <span data-i18n="hero.titleLine1">Desarrollador Web</span>
-      <br />
-      <span data-i18n="hero.titleLine2">Full Stack</span>
-      <br />
-      <span class="text-accent" data-i18n="hero.titleAccent"
-        >y Calidad de Software</span
-      >
-      <TechStack />
-    </h1>
-
-    <p class="text-xl text-text-secondary max-w-lg pb-2">
-      <span data-i18n="hero.description"
-        >Desarrollador Web Full Stack orientado al Front End</span
-      >
-      <span data-i18n="hero.descriptionEnd"
-        >y QA, apasionado por crear soluciones innovadoras y eficientes. Siempre
-        buscando aprender nuevas tecnologías y mejorar mis habilidades.
-        ¡Bienvenido a mi portfolio!
-      </span>
-    </p>
-
-    <a
-      href="/CV_Ariel_Valverde.pdf"
-      download
-      class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[var(--bg-main)] bg-accent hover:bg-accent-hover rounded-lg transition-colors duration-300"
-    >
-      <svg
-        class="w-4 h-4"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"
-        ></path>
-      </svg>
-      <span data-i18n="hero.downloadCV">Descargar CV</span>
-    </a>
   </div>
 
-  <div class="flex-1 flex justify-center md:justify-end">
-    <Image
-      src={FotoPortfolio}
-      alt="Foto de Ariel Valverde"
-      class="w-80 h-80 object-cover rounded-full shadow-lg"
-    />
+  <!-- Retrato con marco sutil -->
+  <div class="lg:col-span-5 flex justify-center lg:justify-end">
+    <div class="relative p-2 rounded-3xl bg-bg-card border border-border shadow-xl">
+      <Image
+        src={FotoPortfolio}
+        alt="Retrato de Ariel Valverde"
+        class="w-64 h-64 sm:w-72 sm:h-72 object-cover rounded-2xl"
+      />
+      <div class="mt-2.5 px-2 pb-1 flex items-center justify-between font-mono text-xs text-text-muted">
+        <span>Santiago, CL</span>
+        <span class="text-accent-qa">● 2026</span>
+      </div>
+    </div>
   </div>
 </section>

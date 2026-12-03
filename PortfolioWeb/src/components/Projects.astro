@@ -1,24 +1,148 @@
 ---
-import AutoPartsCard from "./projectcards/AutoPartsCard.astro";
-import QAAutoPartsCard from "./projectcards/QAAutoPartsCard.astro";
-import PortfolioWebCard from "./projectcards/PortfolioWebCard.astro";
-import FinanceAppCard from "./projectcards/FinanceAppCard.astro";
-import EncintadosGabrielaCard from "./projectcards/EncintadosGabrielaCard.astro";
+import ProjectCard from "./projectcards/ProjectCard.astro";
+
+const projects = [
+  {
+    title: "SeñaText — Traductor LSCh a Texto",
+    titleKey: "projects.senatext.title",
+    description:
+      "Plataforma web de accesibilidad digital para traducir Lengua de Señas Chilena (LSCh) a texto en mesones de CESFAM. Arquitectura de 3 capas con Edge Computing (MediaPipe JS + WebRTC), backend IA en FastAPI, Supabase (PostgreSQL + JWT/RBAC), Docker y pruebas automatizadas con Selenium. Rol: Scrum Master, Full Stack & QA.",
+    descriptionKey: "projects.senatext.description",
+    category: "DESTACADO · FULL STACK · AI · QA",
+    accentVariant: "qa" as const,
+    colSpan: "md:col-span-6",
+    techs: [
+      { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
+      { name: "FastAPI", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" },
+      { name: "Supabase", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" },
+      { name: "Docker", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" },
+      { name: "Selenium", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/selenium/selenium-original.svg" },
+      { name: "Tailwind", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
+    ],
+    githubUrl: "https://github.com/mtynnn/senatext",
+    githubLabel: "Ver código en GitHub",
+    githubLabelKey: "projects.senatext.linkGithub",
+    liveUrl: "https://senatext.netlify.app/",
+    liveLabel: "Ver Web",
+    liveLabelKey: "projects.senatext.linkLive",
+  },
+  {
+    title: "Encintados Gabriela Studio",
+    titleKey: "projects.encintadosGabriela.title",
+    description:
+      "Plataforma web de catálogo y cotización para estudio de regalos y recuerdos personalizados hechos a mano. Incluye catálogo interactivo, detalles de productos y cotizador directo a WhatsApp.",
+    descriptionKey: "projects.encintadosGabriela.description",
+    category: "FULL STACK · CLOUDFLARE",
+    accentVariant: "cloud" as const,
+    colSpan: "md:col-span-3",
+    techs: [
+      { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
+      { name: "TypeScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" },
+      { name: "Vite", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" },
+      { name: "Tailwind", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
+    ],
+    githubUrl: "https://github.com/yovngmamba8/Encintados-Gabriela-Studio",
+    githubLabel: "Ver código en GitHub",
+    githubLabelKey: "projects.encintadosGabriela.linkGithub",
+    liveUrl: "https://encintados-gabriela-studio.arielvalverde-pa.workers.dev/",
+    liveLabel: "Ver Web",
+    liveLabelKey: "projects.encintadosGabriela.linkLive",
+  },
+  {
+    title: "Finanzas Personales - PWA",
+    titleKey: "projects.finance.title",
+    description:
+      "App de control financiero personal con autenticación, dashboard con resumen mensual, gestión de transacciones y sistema de categorías. PWA instalable en iOS/Android.",
+    descriptionKey: "projects.finance.description",
+    category: "FULL STACK · SUPABASE",
+    accentVariant: "cloud" as const,
+    colSpan: "md:col-span-3",
+    techs: [
+      { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
+      { name: "Supabase", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" },
+      { name: "Vite", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" },
+      { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
+    ],
+    githubUrl: "https://github.com/yovngmamba8/finanzas-app",
+    githubLabel: "Ver código en GitHub",
+    githubLabelKey: "projects.finance.linkGithub",
+    liveUrl: "https://finanzas-app-two-kappa.vercel.app",
+    liveLabel: "Ver App",
+    liveLabelKey: "projects.finance.linkLive",
+  },
+  {
+    title: "AutoParts - E-commerce",
+    titleKey: "projects.autoparts.title",
+    description:
+      "Plataforma e-commerce de repuestos automotrices con carrito de compras, autenticación de usuarios y panel de administración.",
+    descriptionKey: "projects.autoparts.description",
+    category: "BACKEND · DJANGO",
+    accentVariant: "default" as const,
+    colSpan: "md:col-span-2",
+    techs: [
+      { name: "Django", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg", lightBg: true },
+      { name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" },
+      { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
+    ],
+    githubUrl: "https://github.com/yovngmamba8/autoparts",
+    githubLabel: "Ver código en GitHub",
+    githubLabelKey: "projects.autoparts.link",
+  },
+  {
+    title: "QA AutoParts - Plan de Pruebas",
+    titleKey: "projects.qaAutoparts.title",
+    description:
+      "Plan de pruebas integral para la plataforma AutoParts, incluyendo pruebas funcionales, de rendimiento y seguridad.",
+    descriptionKey: "projects.qaAutoparts.description",
+    category: "QA AUTOMATION",
+    accentVariant: "qa" as const,
+    colSpan: "md:col-span-2",
+    techs: [
+      { name: "Selenium", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/selenium/selenium-original.svg" },
+      { name: "Pytest", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytest/pytest-plain.svg" },
+      { name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" },
+    ],
+    githubUrl: "https://github.com/yovngmamba8/plan-pruebas-autoparts",
+    githubLabel: "Ver Documentación",
+    githubLabelKey: "projects.qaAutoparts.link",
+  },
+  {
+    title: "Portfolio Web Personal",
+    titleKey: "projects.portfolio.title",
+    description:
+      "Portfolio profesional construido con Astro y Tailwind CSS. Arquitectura estática ultrarrápida con diseño Bento Grid.",
+    descriptionKey: "projects.portfolio.description",
+    category: "ASTRO · PERFORMANCE",
+    accentVariant: "default" as const,
+    colSpan: "md:col-span-2",
+    techs: [
+      { name: "Astro", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/astro/astro-original.svg", lightBg: true },
+      { name: "Tailwind", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
+      { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
+    ],
+    githubUrl: "https://github.com/yovngmamba8/Portfolio_Ariel_Valverde",
+    githubLabel: "Ver código en GitHub",
+    githubLabelKey: "projects.portfolio.link",
+  },
+];
 ---
 
-<section id="proyectos" class="mt-20">
-  <h2
-    class="text-3xl font-bold text-text-primary mb-6 flex items-center gap-3"
-    data-i18n="projects.title"
-  >
-    Proyectos Destacados
-  </h2>
+<section id="proyectos" class="scroll-mt-24">
+  <div class="mb-8">
+    <span class="font-mono text-xs uppercase tracking-widest text-accent" data-i18n="projects.eyebrow">
+      // portafolio seleccionado
+    </span>
+    <h2
+      class="text-3xl sm:text-4xl font-bold text-text-primary tracking-tight mt-2"
+      data-i18n="projects.title"
+    >
+      Proyectos Destacados
+    </h2>
+  </div>
 
-  <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2">
-    <EncintadosGabrielaCard />
-    <FinanceAppCard />
-    <AutoPartsCard />
-    <QAAutoPartsCard />
-    <PortfolioWebCard />
+  <div class="grid grid-cols-1 md:grid-cols-6 gap-6">
+    {projects.map((project) => (
+      <ProjectCard {...project} />
+    ))}
   </div>
 </section>

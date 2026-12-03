@@ -2,68 +2,101 @@ export const translations = {
   es: {
     nav: {
       home: 'Inicio',
+      stack: 'Stack',
       projects: 'Proyectos',
       about: 'Sobre Mí',
-      contact: 'Contactame'
+      contact: 'Contáctame'
     },
     hero: {
-      greeting: 'Hola, soy Ariel Valverde 👋',
-      titleLine1: 'Desarrollador Web',
-      titleLine2: 'Full Stack',
-      titleAccent: 'y Calidad de Software',
-      description: 'Desarrollador Web Full Stack orientado al Front End,',
-      descriptionEnd: 'y QA, apasionado por crear soluciones innovadoras y eficientes. Siempre buscando aprender nuevas tecnologías y mejorar mis habilidades. ¡Bienvenido a mi portfolio!',
-      downloadCV: 'Descargar CV'
+      badge: 'Disponible · Full Stack · QA · Cloud',
+      greeting: 'Hola, soy Ariel Valverde',
+      titleLine1: 'Ingeniero en Informática',
+      titleAccent: 'Full Stack, QA & Cloud',
+      description: 'Diseño y construyo aplicaciones web modernas con foco en arquitectura escalable,',
+      descriptionEnd: 'aseguramiento de calidad automatizado (QA) y despliegues en la nube. Combinando código limpio, rendimiento y visión de producto.',
+      downloadCV: 'Descargar CV',
+      viewProjects: 'Ver Proyectos'
+    },
+    stack: {
+      eyebrow: '// stack técnico',
+      title: 'Especialización por Pilares',
+      fullstack: {
+        eyebrow: '01 // FULL STACK',
+        title: 'Desarrollo Web & APIs'
+      },
+      qa: {
+        eyebrow: '02 // QA & TESTING',
+        title: 'Calidad & Automatización'
+      },
+      cloud: {
+        eyebrow: '03 // CLOUD & INFRA',
+        title: 'Despliegue & Redes'
+      }
     },
     projects: {
+      eyebrow: '// portafolio seleccionado',
       title: 'Proyectos Destacados',
+      senatext: {
+        title: 'SeñaText — Traductor LSCh a Texto',
+        description: 'Plataforma web de accesibilidad digital para traducir Lengua de Señas Chilena (LSCh) a texto en mesones de CESFAM. Arquitectura de 3 capas con Edge Computing (MediaPipe JS + WebRTC), backend IA en FastAPI, Supabase (PostgreSQL + JWT/RBAC), Docker y pruebas automatizadas con Selenium. Rol: Scrum Master, Full Stack & QA.',
+        linkGithub: 'Ver código en GitHub',
+        linkLive: 'Ver Web'
+      },
       autoparts: {
         title: 'AutoParts - E-commerce',
         description: 'Plataforma e-commerce de repuestos automotrices con carrito de compras, autenticación de usuarios y panel de administración.',
-        tech: 'Tecnologías utilizadas:',
-        link: 'Ver Proyecto en GitHub'
+        link: 'Ver código en GitHub'
       },
       qaAutoparts: {
         title: 'QA AutoParts - Plan de Pruebas',
         description: 'Plan de pruebas integral para la plataforma AutoParts, incluyendo pruebas funcionales, de rendimiento y seguridad.',
-        tech: 'Herramientas utilizadas:',
         link: 'Ver Documentación'
       },
       portfolio: {
         title: 'Portfolio Web Personal',
-        description: 'Portfolio profesional construido con Astro y Tailwind CSS. Diseño responsive con estilo de terminal.',
-        tech: 'Tecnologías utilizadas:',
+        description: 'Portfolio profesional construido con Astro y Tailwind CSS. Arquitectura estática ultrarrápida con diseño Bento Grid.',
         link: 'Ver código en GitHub'
       },
       finance: {
         title: 'Finanzas Personales - PWA',
         description: 'App de control financiero personal con autenticación, dashboard con resumen mensual, gestión de transacciones y sistema de categorías. PWA instalable en iOS/Android.',
-        tech: 'Tecnologías utilizadas:',
         linkGithub: 'Ver código en GitHub',
         linkLive: 'Ver App'
       },
       encintadosGabriela: {
         title: 'Encintados Gabriela Studio',
         description: 'Plataforma web de catálogo y cotización para estudio de regalos y recuerdos personalizados hechos a mano. Incluye catálogo interactivo, detalles de productos y cotizador directo a WhatsApp.',
-        tech: 'Tecnologías utilizadas:',
         linkGithub: 'Ver código en GitHub',
         linkLive: 'Ver Web'
       }
     },
     about: {
+      eyebrow: '// perfil & trayectoria',
       title: 'Sobre Mí & Trayectoria',
+      card1: {
+        label: 'Formación',
+        value: 'Ing. en Informática'
+      },
+      card2: {
+        label: 'Enfoque',
+        value: 'Full Stack · QA · Cloud'
+      },
+      card3: {
+        label: 'Base Técnica',
+        value: 'Telecom & Redes'
+      },
       p1: 'Actualmente soy estudiante de último año de Ingeniería en Informática en',
       p1End: ', con una visión integral del desarrollo: creo firmemente que el buen código no solo debe ser funcional, sino también seguro, escalable y capaz de generar un impacto real en los usuarios.',
       p2Start: 'Mi perfil técnico se enfoca fuertemente en la ',
       p2Highlight: 'calidad de software y el Desarrollo Web',
-      p2End: ', a su vez cuento con competencias en el area de Redes, debido a mi formación base como Técnico en Telecomunicaciones. Disfruto el reto de resolver problemas complejos, ya sea generando ideas para la creación de proyectos, o ayudando a clientes a aumentar sus ventas a traves de soluciones digitales.',
-      p3Start: 'Más allá de la terminal, tengo un espíritu de un guerrero que genera constancia y determinación, cualidades que e podido obtener gracias al deporte, esto tambien respalda mi buen trabajo en equipo gracias al ',
+      p2End: ', a su vez cuento con competencias en el área de Redes, debido a mi formación base como Técnico en Telecomunicaciones. Disfruto el reto de resolver problemas complejos, ya sea generando ideas para la creación de proyectos o ayudando a clientes a aumentar sus ventas a través de soluciones digitales.',
+      p3Start: 'Más allá de la terminal, mantengo la constancia, disciplina y trabajo en equipo que he forjado en el ',
       p3Highlight: 'Basquetbol',
-      p3End: '. Busco siempre superarme y dar lo mejor de mí, para generar un impacto positivo dentro del ciclo de vida de un proyecto y lograr el exito.',
+      p3End: '. Busco siempre superarme y aportar valor en cada etapa del ciclo de vida de un proyecto.',
       p4Start: 'No me conformo con solo escribir líneas de código; busco entender el producto en su totalidad, desde la visión del usuario hasta la visión de negocio, para asegurar que la solución tecnológica final sea tan robusta por detrás como intuitiva por delante.'
     },
     experience: {
-      title: 'Trayectoria',
+      title: '// trayectoria',
       item1: {
         title: 'Ingeniería en Informática | Duoc UC',
         date: '2023 - Actualidad',
@@ -81,75 +114,108 @@ export const translations = {
       }
     },
     footer: {
-      echo: 'echo "Hecho con ❤️ y Astro"',
+      echo: 'echo "Built with Astro & Tailwind"',
       copyright: 'Ariel Valverde. Todos los derechos reservados.'
     }
   },
   en: {
     nav: {
       home: 'Home',
+      stack: 'Stack',
       projects: 'Projects',
       about: 'About Me',
       contact: 'Contact Me'
     },
     hero: {
-      greeting: 'Hi, I\'m Ariel Valverde 👋',
-      titleLine1: 'Full Stack',
-      titleLine2: 'Web Developer',
-      titleAccent: '& Software Quality',
-      description: 'Full Stack Web Developer oriented to Front End,',
-      descriptionEnd: 'with experience in web development and software quality. Passionate about creating innovative and efficient solutions. Always looking to learn new technologies and improve my skills. Welcome to my portfolio!',
-      downloadCV: 'Download CV'
+      badge: 'Available · Full Stack · QA · Cloud',
+      greeting: "Hi, I'm Ariel Valverde",
+      titleLine1: 'Computer Engineer',
+      titleAccent: 'Full Stack, QA & Cloud',
+      description: 'I design and build modern web applications focused on scalable architecture,',
+      descriptionEnd: 'automated quality assurance (QA), and cloud deployments. Combining clean code, performance, and product vision.',
+      downloadCV: 'Download CV',
+      viewProjects: 'View Projects'
+    },
+    stack: {
+      eyebrow: '// tech stack',
+      title: 'Core Pillars',
+      fullstack: {
+        eyebrow: '01 // FULL STACK',
+        title: 'Web Development & APIs'
+      },
+      qa: {
+        eyebrow: '02 // QA & TESTING',
+        title: 'Quality & Automation'
+      },
+      cloud: {
+        eyebrow: '03 // CLOUD & INFRA',
+        title: 'Deployment & Networking'
+      }
     },
     projects: {
+      eyebrow: '// selected portfolio',
       title: 'Featured Projects',
+      senatext: {
+        title: 'SeñaText — Chilean Sign Language to Text',
+        description: 'Digital accessibility web platform translating Chilean Sign Language (LSCh) into real-time text for primary healthcare centers (CESFAM). 3-tier architecture with Edge Computing (MediaPipe JS + WebRTC), FastAPI AI backend, Supabase (PostgreSQL + JWT/RBAC), Docker, and Selenium automated testing. Role: Scrum Master, Full Stack & QA.',
+        linkGithub: 'View code on GitHub',
+        linkLive: 'View Website'
+      },
       autoparts: {
         title: 'AutoParts - E-commerce',
         description: 'Automotive spare parts e-commerce platform with shopping cart, user authentication, and admin panel.',
-        tech: 'Technologies used:',
-        link: 'View Project on GitHub'
+        link: 'View code on GitHub'
       },
       qaAutoparts: {
         title: 'QA AutoParts - Test Plan',
         description: 'Comprehensive test plan for the AutoParts platform, including functional, performance, and security testing.',
-        tech: 'Tools used:',
         link: 'View Documentation'
       },
       portfolio: {
         title: 'Personal Web Portfolio',
-        description: 'Professional portfolio built with Astro and Tailwind CSS. Responsive design with terminal-style aesthetics.',
-        tech: 'Technologies used:',
+        description: 'Professional portfolio built with Astro and Tailwind CSS. Ultra-fast static architecture with a Bento Grid design.',
         link: 'View code on GitHub'
       },
       finance: {
         title: 'Personal Finance - PWA',
         description: 'Personal financial management app with authentication, monthly summary dashboard, transaction management, and category system. Installable PWA for iOS/Android.',
-        tech: 'Technologies used:',
         linkGithub: 'View code on GitHub',
         linkLive: 'View Live App'
       },
       encintadosGabriela: {
         title: 'Encintados Gabriela Studio',
         description: 'Showcase and quote requesting web platform for a handmade personalized gifts studio. Features interactive catalog, product details, and direct WhatsApp quote calculator.',
-        tech: 'Technologies used:',
         linkGithub: 'View code on GitHub',
         linkLive: 'View Website'
       }
     },
     about: {
+      eyebrow: '// profile & career',
       title: 'About Me & Career',
+      card1: {
+        label: 'Education',
+        value: 'Computer Engineering'
+      },
+      card2: {
+        label: 'Focus',
+        value: 'Full Stack · QA · Cloud'
+      },
+      card3: {
+        label: 'Foundation',
+        value: 'Telecom & Networking'
+      },
       p1: 'Currently a final-year Computer Engineering student at',
       p1End: ', with a holistic vision of development: I firmly believe that good code should not only be functional, but also secure, scalable, and capable of making a real impact on users.',
       p2Start: 'My technical profile is strongly focused on ',
-      p2Highlight: 'software quality and network security',
-      p2End: ', backed by my foundational training as a Telecommunications Technician. I enjoy the challenge of solving complex problems, whether structuring network architectures, creating virtual assistants, or devising solutions with NFC chips.',
-      p3Start: 'Beyond the terminal, I have an entrepreneurial spirit that I currently apply in creating and developing my own clothing brand, ',
-      p3Highlight: 'Dreams Project',
-      p3End: '. Building a project from scratch has given me invaluable perspective on how design, user experience, and business models must align perfectly with web development.',
-      p4: 'I don\'t settle for just writing lines of code; I seek to understand the product as a whole to ensure the final technological solution is as robust on the backend as it is intuitive on the frontend.'
+      p2Highlight: 'software quality and Web Development',
+      p2End: ', backed by my foundational training as a Telecommunications Technician. I enjoy the challenge of solving complex problems, whether designing new digital products or helping clients grow through technology.',
+      p3Start: 'Beyond the terminal, I bring the consistency, discipline, and teamwork forged through ',
+      p3Highlight: 'Basketball',
+      p3End: '. I always strive to improve and deliver value across every stage of a project lifecycle.',
+      p4Start: "I don't settle for just writing lines of code; I seek to understand the product as a whole—from user experience to business goals—to ensure the final solution is as robust on the backend as it is intuitive on the frontend."
     },
     experience: {
-      title: 'Career Path',
+      title: '// career path',
       item1: {
         title: 'Computer Engineering | Duoc UC',
         date: '2023 - Present',
@@ -167,7 +233,7 @@ export const translations = {
       }
     },
     footer: {
-      echo: 'echo "Made with ❤️ and Astro"',
+      echo: 'echo "Built with Astro & Tailwind"',
       copyright: 'Ariel Valverde. All rights reserved.'
     }
   }
