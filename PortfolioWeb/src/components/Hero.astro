@@ -4,28 +4,46 @@ import FotoPortfolio from "../assets/FotoPortfolio.png";
 import GitHubIcon from "./icons/GitHubIcon.astro";
 ---
 
-<section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pt-4">
+<section class="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pt-4">
+  <!-- Orbes ambientales aurora (sutiles en Light, vibrantes en Dark) -->
+  <div
+    class="ambient-orb -top-12 -left-16 w-72 h-72 bg-accent/20"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="ambient-orb -bottom-10 right-4 w-64 h-64 bg-accent-qa/15"
+    style="animation-delay: -5s"
+    aria-hidden="true"
+  ></div>
   <div class="lg:col-span-7 space-y-6 text-left">
     <!-- Status badge -->
-    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-bg-card border border-border text-xs font-mono text-text-secondary">
-      <span class="w-2 h-2 rounded-full bg-accent-qa"></span>
+    <div
+      data-motion="hero"
+      class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-bg-card border border-border text-xs font-mono text-text-secondary"
+      style="--stagger: 0ms"
+    >
+      <span class="status-dot w-2 h-2 rounded-full bg-accent-qa"></span>
       <span data-i18n="hero.badge">Disponible · Full Stack · QA · Cloud</span>
     </div>
 
-    <!-- Saludo + Titular limpio (sin componentes anidados dentro del h1) -->
-    <div class="space-y-2">
+    <!-- Saludo + Titular limpio -->
+    <div data-motion="hero" class="space-y-2" style="--stagger: 70ms">
       <p class="text-base sm:text-lg font-medium text-text-secondary" data-i18n="hero.greeting">
         Hola, soy Ariel Valverde
       </p>
       <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-text-primary leading-[1.08]">
         <span data-i18n="hero.titleLine1">Ingeniero en Informática</span>
-        <span class="block text-accent mt-1" data-i18n="hero.titleAccent">
+        <span class="block kinetic-gradient mt-1" data-i18n="hero.titleAccent">
           Full Stack, QA & Cloud
         </span>
       </h1>
     </div>
 
-    <p class="text-base sm:text-lg text-text-secondary max-w-2xl leading-relaxed">
+    <p
+      data-motion="hero"
+      class="text-base sm:text-lg text-text-secondary max-w-2xl leading-relaxed"
+      style="--stagger: 140ms"
+    >
       <span data-i18n="hero.description">
         Diseño y construyo aplicaciones web modernas con foco en arquitectura escalable,
       </span>{" "}
@@ -35,11 +53,12 @@ import GitHubIcon from "./icons/GitHubIcon.astro";
     </p>
 
     <!-- Acciones principales -->
-    <div class="flex flex-wrap items-center gap-3 pt-2">
+    <div data-motion="hero" class="flex flex-wrap items-center gap-3 pt-2" style="--stagger: 210ms">
       <a
         href="/CV_Ariel_Valverde.pdf"
         download
-        class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-accent hover:bg-accent-hover rounded-lg transition-colors duration-200 cursor-pointer shadow-sm"
+        data-magnetic
+        class="motion-btn btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-accent hover:bg-accent-hover rounded-lg cursor-pointer shadow-sm hover:shadow-md"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path
@@ -54,10 +73,17 @@ import GitHubIcon from "./icons/GitHubIcon.astro";
 
       <a
         href="#proyectos"
-        class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-text-primary bg-bg-card border border-border hover:bg-bg-card-hover hover:border-border-hover rounded-lg transition-colors duration-200 cursor-pointer"
+        data-magnetic
+        class="motion-btn group inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-text-primary bg-bg-card border border-border hover:bg-bg-card-hover hover:border-border-hover rounded-lg cursor-pointer"
       >
         <span data-i18n="hero.viewProjects">Ver Proyectos</span>
-        <svg class="w-4 h-4 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <svg
+          class="w-4 h-4 text-text-secondary transition-transform duration-[160ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-y-0.5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
         </svg>
       </a>
@@ -67,24 +93,33 @@ import GitHubIcon from "./icons/GitHubIcon.astro";
         target="_blank"
         rel="noopener noreferrer"
         aria-label="GitHub de Ariel Valverde"
-        class="inline-flex items-center justify-center p-2.5 rounded-lg bg-bg-card border border-border text-text-secondary hover:text-accent hover:border-border-hover transition-colors duration-200 cursor-pointer"
+        class="motion-btn inline-flex items-center justify-center p-2.5 rounded-lg bg-bg-card border border-border text-text-secondary hover:text-accent hover:border-border-hover cursor-pointer"
       >
         <GitHubIcon class="w-5 h-5" />
       </a>
     </div>
   </div>
 
-  <!-- Retrato con marco sutil -->
-  <div class="lg:col-span-5 flex justify-center lg:justify-end">
-    <div class="relative p-2 rounded-3xl bg-bg-card border border-border shadow-xl">
-      <Image
-        src={FotoPortfolio}
-        alt="Retrato de Ariel Valverde"
-        class="w-64 h-64 sm:w-72 sm:h-72 object-cover rounded-2xl"
-      />
-      <div class="mt-2.5 px-2 pb-1 flex items-center justify-between font-mono text-xs text-text-muted">
-        <span>Santiago, CL</span>
-        <span class="text-accent-qa">● 2026</span>
+  <!-- Retrato con levitación suave + Tilt 3D interactivo -->
+  <div data-motion="hero-media" class="lg:col-span-5 flex justify-center lg:justify-end" style="--stagger: 240ms">
+    <div class="hero-float relative">
+      <div
+        class="absolute -inset-1 rounded-[28px] bg-gradient-to-tr from-accent/35 via-transparent to-accent-qa/35 blur-md opacity-75 pointer-events-none"
+        aria-hidden="true"
+      ></div>
+      <div
+        data-tilt-strong
+        class="motion-card relative p-2 rounded-3xl bg-bg-card border border-border shadow-xl hover:border-border-hover"
+      >
+        <Image
+          src={FotoPortfolio}
+          alt="Retrato de Ariel Valverde"
+          class="w-64 h-64 sm:w-72 sm:h-72 object-cover rounded-2xl"
+        />
+        <div class="mt-2.5 px-2 pb-1 flex items-center justify-between font-mono text-xs text-text-muted">
+          <span>Santiago, CL</span>
+          <span class="text-accent-qa">● 2026</span>
+        </div>
       </div>
     </div>
   </div>

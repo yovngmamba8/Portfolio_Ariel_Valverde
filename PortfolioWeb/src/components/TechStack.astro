@@ -48,7 +48,7 @@ const pillars = [
 ---
 
 <section id="stack" class="scroll-mt-24">
-  <div class="mb-6">
+  <div data-reveal class="mb-6">
     <span class="font-mono text-xs uppercase tracking-widest text-accent" data-i18n="stack.eyebrow">
       // stack técnico
     </span>
@@ -58,8 +58,12 @@ const pillars = [
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-    {pillars.map((pillar) => (
-      <div class="bg-bg-card border border-border rounded-2xl p-6 hover:border-border-hover transition-colors duration-200 flex flex-col justify-between gap-5">
+    {pillars.map((pillar, idx) => (
+      <div
+        data-reveal
+        class="motion-card bg-bg-card border border-border rounded-2xl p-6 hover:border-border-hover flex flex-col justify-between gap-5 shadow-sm hover:shadow-md"
+        style={`--stagger: ${idx * 90}ms`}
+      >
         <div>
           <span class={`font-mono text-xs font-medium tracking-wider ${pillar.accent}`} data-i18n={pillar.eyebrowKey}>
             {pillar.eyebrow}
@@ -71,14 +75,14 @@ const pillars = [
 
         <div class="flex flex-wrap gap-2">
           {pillar.items.map((tech) => (
-            <span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-bg-body border border-border text-xs font-medium text-text-secondary">
+            <span class="motion-pill group/pill inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-bg-body border border-border text-xs font-medium text-text-secondary cursor-default">
               <img
                 src={tech.icon}
                 alt={tech.name}
                 width="16"
                 height="16"
                 loading="lazy"
-                class={`w-4 h-4 object-contain ${tech.lightBg ? "bg-white rounded-xs p-0.5" : ""}`}
+                class={`w-4 h-4 object-contain transition-transform duration-[160ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/pill:scale-110 group-hover/pill:-rotate-6 ${tech.lightBg ? "bg-white rounded-xs p-0.5" : ""}`}
               />
               {tech.name}
             </span>

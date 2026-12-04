@@ -9,22 +9,22 @@ import LanguageToggle from "./LanguageToggle.astro";
   <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
     <a
       href="#"
-      class="font-heading text-lg sm:text-xl font-bold text-text-primary tracking-tight hover:text-accent transition-colors duration-200 cursor-pointer"
+      class="font-heading text-lg sm:text-xl font-bold text-text-primary tracking-tight hover:text-accent transition-colors duration-[160ms] cursor-pointer"
     >
       ariel<span class="text-accent font-mono">.dev</span>
     </a>
 
     <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-text-secondary" aria-label="Navegación principal">
-      <a href="#" class="hover:text-text-primary transition-colors duration-200 cursor-pointer" data-i18n="nav.home">
+      <a href="#" class="hover:text-text-primary transition-colors duration-[160ms] cursor-pointer" data-i18n="nav.home">
         Inicio
       </a>
-      <a href="#stack" class="hover:text-text-primary transition-colors duration-200 cursor-pointer" data-i18n="nav.stack">
+      <a href="#stack" class="hover:text-text-primary transition-colors duration-[160ms] cursor-pointer" data-i18n="nav.stack">
         Stack
       </a>
-      <a href="#proyectos" class="hover:text-text-primary transition-colors duration-200 cursor-pointer" data-i18n="nav.projects">
+      <a href="#proyectos" class="hover:text-text-primary transition-colors duration-[160ms] cursor-pointer" data-i18n="nav.projects">
         Proyectos
       </a>
-      <a href="#sobre-mi" class="hover:text-text-primary transition-colors duration-200 cursor-pointer" data-i18n="nav.about">
+      <a href="#sobre-mi" class="hover:text-text-primary transition-colors duration-[160ms] cursor-pointer" data-i18n="nav.about">
         Sobre Mí
       </a>
     </nav>
@@ -39,12 +39,12 @@ import LanguageToggle from "./LanguageToggle.astro";
           type="button"
           aria-expanded="false"
           aria-controls="contacto-menu"
-          class="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-text-primary bg-bg-card border border-border rounded-lg transition-all duration-200 hover:bg-bg-card-hover hover:border-border-hover cursor-pointer"
+          class="motion-btn inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-text-primary bg-bg-card border border-border rounded-lg hover:bg-bg-card-hover hover:border-border-hover cursor-pointer"
         >
           <span data-i18n="nav.contact">Contáctame</span>
           <svg
             id="contacto-arrow"
-            class="w-4 h-4 text-text-secondary transition-transform duration-200"
+            class="w-4 h-4 text-text-secondary transition-transform duration-[260ms] ease-[cubic-bezier(0.2,0,0,1)]"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -61,14 +61,14 @@ import LanguageToggle from "./LanguageToggle.astro";
 
         <div
           id="contacto-menu"
-          class="absolute right-0 top-full mt-2 w-max min-w-56 bg-bg-card border border-border rounded-xl shadow-xl opacity-0 invisible transition-all duration-200 transform origin-top -translate-y-2 z-50"
+          class="absolute right-0 top-full mt-2 w-max min-w-56 bg-bg-card border border-border rounded-xl shadow-xl opacity-0 invisible transition-[opacity,transform,visibility] duration-[220ms] ease-[cubic-bezier(0.2,0,0,1)] transform origin-top -translate-y-2 scale-[0.98] z-50"
         >
           <div class="p-2 flex flex-col gap-1">
             <a
               href="https://www.linkedin.com/in/ariel-valverde-paine"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex items-center gap-3 px-3 py-2 text-sm text-text-secondary hover:text-text-primary hover:bg-bg-card-hover rounded-lg transition-colors duration-150 cursor-pointer"
+              class="flex items-center gap-3 px-3 py-2 text-sm text-text-secondary hover:text-text-primary hover:bg-bg-card-hover rounded-lg transition-colors duration-[160ms] cursor-pointer"
             >
               <LinkedInIcon class="w-4 h-4 text-[#0A66C2]" />
               <span>LinkedIn · Ariel Valverde</span>
@@ -77,7 +77,7 @@ import LanguageToggle from "./LanguageToggle.astro";
               href="https://mail.google.com/mail/?view=cm&fs=1&to=arielvalverde.pa@gmail.com"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex items-center gap-3 px-3 py-2 text-sm text-text-secondary hover:text-text-primary hover:bg-bg-card-hover rounded-lg transition-colors duration-150 cursor-pointer"
+              class="flex items-center gap-3 px-3 py-2 text-sm text-text-secondary hover:text-text-primary hover:bg-bg-card-hover rounded-lg transition-colors duration-[160ms] cursor-pointer"
             >
               <MailIcon class="w-4 h-4 text-accent" />
               <span>arielvalverde.pa@gmail.com</span>
@@ -96,7 +96,7 @@ import LanguageToggle from "./LanguageToggle.astro";
         aria-expanded="false"
         aria-controls="mobile-menu"
         aria-label="Abrir menú"
-        class="p-2 rounded-lg border border-border text-text-secondary hover:text-text-primary hover:bg-bg-card-hover transition-colors duration-200 cursor-pointer"
+        class="motion-btn w-9 h-9 flex items-center justify-center rounded-lg border border-border bg-bg-card text-text-secondary hover:text-text-primary hover:bg-bg-card-hover cursor-pointer"
       >
         <svg id="mobile-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
@@ -108,45 +108,53 @@ import LanguageToggle from "./LanguageToggle.astro";
     </div>
   </div>
 
-  <!-- Menú móvil -->
+  <!-- Menú móvil fluido (.mobile-drawer) -->
   <div
     id="mobile-menu"
-    class="hidden md:hidden border-t border-border bg-bg-card/95 backdrop-blur-md"
+    data-open="false"
+    class="mobile-drawer md:hidden border-t border-transparent data-[open=true]:border-border bg-bg-card/95 backdrop-blur-md"
   >
-    <nav class="px-4 py-4 flex flex-col gap-2 text-sm font-medium text-text-secondary" aria-label="Navegación móvil">
-      <a href="#" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-bg-card-hover hover:text-text-primary transition-colors" data-i18n="nav.home">
-        Inicio
-      </a>
-      <a href="#stack" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-bg-card-hover hover:text-text-primary transition-colors" data-i18n="nav.stack">
-        Stack
-      </a>
-      <a href="#proyectos" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-bg-card-hover hover:text-text-primary transition-colors" data-i18n="nav.projects">
-        Proyectos
-      </a>
-      <a href="#sobre-mi" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-bg-card-hover hover:text-text-primary transition-colors" data-i18n="nav.about">
-        Sobre Mí
-      </a>
-      <div class="pt-2 mt-2 border-t border-border flex flex-col gap-1">
-        <a
-          href="https://www.linkedin.com/in/ariel-valverde-paine"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-bg-card-hover hover:text-text-primary transition-colors"
-        >
-          <LinkedInIcon class="w-4 h-4 text-[#0A66C2]" />
-          <span>LinkedIn</span>
+    <div class="mobile-drawer-inner">
+      <nav class="px-4 py-4 flex flex-col gap-1.5 text-sm font-medium text-text-secondary" aria-label="Navegación móvil">
+        <a href="#" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-bg-card-hover hover:text-text-primary transition-colors duration-[160ms]" data-i18n="nav.home">
+          Inicio
         </a>
-        <a
-          href="https://mail.google.com/mail/?view=cm&fs=1&to=arielvalverde.pa@gmail.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-bg-card-hover hover:text-text-primary transition-colors"
-        >
-          <MailIcon class="w-4 h-4 text-accent" />
-          <span>arielvalverde.pa@gmail.com</span>
+        <a href="#stack" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-bg-card-hover hover:text-text-primary transition-colors duration-[160ms]" data-i18n="nav.stack">
+          Stack
         </a>
-      </div>
-    </nav>
+        <a href="#proyectos" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-bg-card-hover hover:text-text-primary transition-colors duration-[160ms]" data-i18n="nav.projects">
+          Proyectos
+        </a>
+        <a href="#sobre-mi" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-bg-card-hover hover:text-text-primary transition-colors duration-[160ms]" data-i18n="nav.about">
+          Sobre Mí
+        </a>
+        <div class="pt-2 mt-2 border-t border-border flex flex-col gap-1">
+          <a
+            href="https://www.linkedin.com/in/ariel-valverde-paine"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-bg-card-hover hover:text-text-primary transition-colors duration-[160ms]"
+          >
+            <LinkedInIcon class="w-4 h-4 text-[#0A66C2]" />
+            <span>LinkedIn</span>
+          </a>
+          <a
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=arielvalverde.pa@gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-bg-card-hover hover:text-text-primary transition-colors duration-[160ms]"
+          >
+            <MailIcon class="w-4 h-4 text-accent" />
+            <span>arielvalverde.pa@gmail.com</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Barra de progreso de lectura -->
+  <div class="w-full h-[2px] bg-transparent overflow-hidden" aria-hidden="true">
+    <div id="scroll-progress" class="h-full w-full bg-accent"></div>
   </div>
 </header>
 
@@ -161,13 +169,14 @@ import LanguageToggle from "./LanguageToggle.astro";
     menu?.classList.toggle("opacity-0", isOpen);
     menu?.classList.toggle("invisible", isOpen);
     menu?.classList.toggle("-translate-y-2", isOpen);
+    menu?.classList.toggle("scale-[0.98]", isOpen);
     arrow?.classList.toggle("rotate-180", !isOpen);
     btn.setAttribute("aria-expanded", String(!isOpen));
   });
 
   document.addEventListener("click", (e) => {
     if (menu && !menu.contains(e.target as Node)) {
-      menu.classList.add("opacity-0", "invisible", "-translate-y-2");
+      menu.classList.add("opacity-0", "invisible", "-translate-y-2", "scale-[0.98]");
       arrow?.classList.remove("rotate-180");
       btn?.setAttribute("aria-expanded", "false");
     }
@@ -179,15 +188,15 @@ import LanguageToggle from "./LanguageToggle.astro";
   const iconClose = document.getElementById("mobile-icon-close");
 
   function setMobileMenu(open: boolean) {
-    mobileMenu?.classList.toggle("hidden", !open);
+    mobileMenu?.setAttribute("data-open", String(open));
     iconOpen?.classList.toggle("hidden", open);
     iconClose?.classList.toggle("hidden", !open);
     mobileBtn?.setAttribute("aria-expanded", String(open));
   }
 
   mobileBtn?.addEventListener("click", () => {
-    const isHidden = mobileMenu?.classList.contains("hidden");
-    setMobileMenu(Boolean(isHidden));
+    const isOpen = mobileMenu?.getAttribute("data-open") === "true";
+    setMobileMenu(!isOpen);
   });
 
   document.querySelectorAll(".mobile-nav-link").forEach((link) => {

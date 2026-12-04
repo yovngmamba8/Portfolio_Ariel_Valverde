@@ -96,18 +96,24 @@ export const translations = {
       p4Start: 'No me conformo con solo escribir líneas de código; busco entender el producto en su totalidad, desde la visión del usuario hasta la visión de negocio, para asegurar que la solución tecnológica final sea tan robusta por detrás como intuitiva por delante.'
     },
     experience: {
-      title: '// trayectoria',
-      item1: {
-        title: 'Ingeniería en Informática | Duoc UC',
-        date: '2023 - Actualidad',
-        description: 'Diseño, desarrollo y despliegue de soluciones informáticas para la resolución de problemas complejos. Especialización enfocada en el desarrollo Full Stack, la calidad de software y la seguridad de redes, aplicando estándares de la industria en equipos multidisciplinarios.'
+      workTitle: '// experiencia profesional',
+      work1: {
+        title: 'Práctica Profesional: Workforce Operations | Nebulan',
+        date: 'Actualidad',
+        description: 'Administración y soporte en el ecosistema Microsoft 365 y Microsoft Entra ID: gestión y optimización de licencias, usuarios, grupos, permisos, Teams, SharePoint y OneDrive. Activación y seguimiento de MFA, auditoría de cuentas inactivas e invitadas, revisión de dominios y DNS, migraciones de equipos mediante Quest, gestión de casos con Microsoft/proveedores y documentación técnica.'
       },
-      item2: {
+      work2: {
         title: 'Práctica Laboral: Técnico en Telecomunicaciones | Tecnologías KOZ',
         date: 'Sept 2023 - Oct 2023',
         description: 'Análisis y diseño de soluciones tecnológicas. Elaboración de documentación técnica detallada para la resolución de proyectos, aplicando bases sólidas de infraestructura.'
       },
-      item3: {
+      educationTitle: '// formación académica',
+      edu1: {
+        title: 'Ingeniería en Informática | Duoc UC',
+        date: '2023 - 2026 · Titulado',
+        description: 'Diseño, desarrollo y despliegue de soluciones informáticas para la resolución de problemas complejos. Especialización enfocada en el desarrollo Full Stack, calidad de software (QA), Cloud y seguridad de redes, aplicando estándares de la industria en equipos multidisciplinarios.'
+      },
+      edu2: {
         title: 'Técnico en Telecomunicaciones | Liceo Politécnico Andes (Duoc UC)',
         date: '2019 - 2022',
         description: 'Formación base en programación, programación web, hardware, conectividad de redes y sistemas operativos.'
@@ -215,18 +221,24 @@ export const translations = {
       p4Start: "I don't settle for just writing lines of code; I seek to understand the product as a whole—from user experience to business goals—to ensure the final solution is as robust on the backend as it is intuitive on the frontend."
     },
     experience: {
-      title: '// career path',
-      item1: {
-        title: 'Computer Engineering | Duoc UC',
-        date: '2023 - Present',
-        description: 'Design, development, and deployment of IT solutions for complex problem-solving. Specialization focused on Full Stack development, software quality, and network security, applying industry standards in multidisciplinary teams.'
+      workTitle: '// professional experience',
+      work1: {
+        title: 'Professional Internship: Workforce Operations | Nebulan',
+        date: 'Present',
+        description: 'Administration and support across Microsoft 365 and Microsoft Entra ID: license provisioning and optimization, users, groups, permissions, Teams, SharePoint, and OneDrive. MFA rollout and tracking, inactive/guest account audits, domain and DNS checks, workstation migrations via Quest, Microsoft/vendor ticket management, and technical documentation.'
       },
-      item2: {
+      work2: {
         title: 'Internship: Telecommunications Technician | Tecnologías KOZ',
         date: 'Sept 2023 - Oct 2023',
         description: 'Analysis and design of technological solutions. Creation of detailed technical documentation for project resolution, applying solid infrastructure foundations.'
       },
-      item3: {
+      educationTitle: '// education',
+      edu1: {
+        title: 'Computer Engineering | Duoc UC',
+        date: '2023 - 2026 · Graduated',
+        description: 'Design, development, and deployment of IT solutions for complex problem-solving. Specialization focused on Full Stack development, software quality (QA), Cloud, and network security, applying industry standards in multidisciplinary teams.'
+      },
+      edu2: {
         title: 'Telecommunications Technician | Liceo Politécnico Andes (Duoc UC)',
         date: '2019 - 2022',
         description: 'Foundational training in programming, web development, hardware, network connectivity, and operating systems.'
