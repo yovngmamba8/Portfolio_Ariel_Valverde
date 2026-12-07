@@ -10,7 +10,7 @@ interface TechItem {
 interface LogoConfig {
   src: string;
   alt: string;
-  variant?: "light" | "dark-fill";
+  variant?: "light" | "dark-fill" | "redcuidar";
 }
 
 interface Props {
@@ -59,13 +59,17 @@ const badgeClasses =
 
 <article
   data-reveal
-  class={`${colSpan} motion-card group flex ${logo ? "flex-col md:flex-row overflow-hidden" : "flex-col p-6"} bg-bg-card border border-border rounded-2xl hover:bg-bg-card-hover hover:border-border-hover shadow-sm hover:shadow-lg`}
+  class={`${colSpan} motion-card group flex flex-col ${logo ? "overflow-hidden" : "p-6"} bg-bg-card border border-border rounded-2xl hover:bg-bg-card-hover hover:border-border-hover shadow-sm hover:shadow-lg`}
   style={`--stagger: ${revealDelay}ms`}
 >
   {logo && (
     <div
-      class={`w-full md:w-64 lg:w-72 shrink-0 aspect-square flex items-center justify-center overflow-hidden border-b md:border-b-0 md:border-r border-border ${
-        logo.variant === "dark-fill" ? "bg-[#0b1320]" : "bg-white"
+      class={`w-full h-52 sm:h-56 shrink-0 flex items-center justify-center overflow-hidden border-b border-border ${
+        logo.variant === "redcuidar"
+          ? "bg-gradient-to-br from-[#091727] via-[#0d2f49] to-[#0a3b45]"
+          : logo.variant === "dark-fill"
+            ? "bg-gradient-to-b from-[#0e1f2e] to-[#031012]"
+            : "bg-white"
       }`}
     >
       <img
@@ -76,15 +80,15 @@ const badgeClasses =
         decoding="async"
         loading="lazy"
         class={
-          logo.variant === "dark-fill"
-            ? "w-full h-full object-cover transition-transform duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-            : "w-full h-full object-contain p-4 transition-transform duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+          logo.variant === "light"
+            ? "h-full w-auto max-w-full object-contain p-3 transition-transform duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+            : "h-full w-auto max-w-full object-contain transition-transform duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
         }
       />
     </div>
   )}
 
-  <div class={logo ? "flex flex-col flex-1 p-6 sm:p-7" : "flex flex-col flex-1"}>
+  <div class={logo ? "flex flex-col flex-1 p-6" : "flex flex-col flex-1"}>
     <div class="flex items-center justify-between gap-2 mb-4">
       <span class={`inline-flex items-center px-2.5 py-1 rounded-md border font-mono text-[11px] font-medium tracking-wide ${badgeClasses}`}>
         {category}

@@ -3,6 +3,32 @@ import ProjectCard from "./projectcards/ProjectCard.astro";
 
 const projects = [
   {
+    title: "RedCuidar — Plataforma de Apoyo Clínico",
+    titleKey: "projects.redcuidar.title",
+    description:
+      "Plataforma integral de apoyo clínico y humano para cuidadores en casa en Chile, basada en guías oficiales (MINSAL, SENAMA y Ley 21.375). Incluye diagnóstico interactivo con hoja de ruta personalizada, monitor de síntomas ESAS-r con alertas y reporte médico, guía clínica, videoteca, bitácoras PDF, evaluación con constancia descargable, agenda en tiempo real, asistente clínico, autochequeo de desgaste y accesibilidad A+ / alto contraste.",
+    descriptionKey: "projects.redcuidar.description",
+    category: "DESTACADO · HEALTH TECH · ASTRO",
+    accentVariant: "cloud" as const,
+    colSpan: "md:col-span-3",
+    logo: {
+      src: "/projects/redcuidar-logo.svg",
+      alt: "Logo de RedCuidar",
+      variant: "redcuidar" as const,
+    },
+    techs: [
+      { name: "Astro", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/astro/astro-original.svg", lightBg: true },
+      { name: "Tailwind", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
+      { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
+    ],
+    githubUrl: "https://github.com/yovngmamba8/RedCuidar",
+    githubLabel: "Ver código en GitHub",
+    githubLabelKey: "projects.redcuidar.linkGithub",
+    liveUrl: "https://redcuidar.cl/",
+    liveLabel: "Ver Web",
+    liveLabelKey: "projects.redcuidar.linkLive",
+  },
+  {
     title: "SeñaText — Traductor LSCh a Texto",
     titleKey: "projects.senatext.title",
     description:
@@ -10,7 +36,7 @@ const projects = [
     descriptionKey: "projects.senatext.description",
     category: "DESTACADO · FULL STACK · AI · QA",
     accentVariant: "qa" as const,
-    colSpan: "md:col-span-6",
+    colSpan: "md:col-span-3",
     logo: {
       src: "/projects/senatext-logo.jpg",
       alt: "Logo de SeñaText",
@@ -39,7 +65,7 @@ const projects = [
     descriptionKey: "projects.encintadosGabriela.description",
     category: "FULL STACK · CLOUDFLARE",
     accentVariant: "cloud" as const,
-    colSpan: "md:col-span-6",
+    colSpan: "md:col-span-3",
     logo: {
       src: "/projects/encintados-logo.jpg",
       alt: "Logo de Encintados Gabriela Studio",
@@ -66,7 +92,7 @@ const projects = [
     descriptionKey: "projects.finance.description",
     category: "DEMO · FULL STACK · SUPABASE",
     accentVariant: "cloud" as const,
-    colSpan: "md:col-span-6",
+    colSpan: "md:col-span-3",
     logo: {
       src: "/projects/finanzas-logo.webp",
       alt: "Logo de Finanzas Personales PWA",
@@ -157,7 +183,10 @@ const projects = [
 
   <div class="grid grid-cols-1 md:grid-cols-6 gap-6">
     {projects.map((project, idx) => (
-      <ProjectCard {...project} revealDelay={idx >= 3 ? (idx - 3) * 90 : 0} />
+      <ProjectCard
+        {...project}
+        revealDelay={idx < 4 ? (idx % 2) * 100 : (idx - 4) * 90}
+      />
     ))}
   </div>
 </section>

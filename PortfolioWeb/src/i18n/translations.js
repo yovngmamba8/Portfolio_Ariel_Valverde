@@ -36,6 +36,12 @@ export const translations = {
     projects: {
       eyebrow: '// portafolio seleccionado',
       title: 'Proyectos Destacados',
+      redcuidar: {
+        title: 'RedCuidar — Plataforma de Apoyo Clínico',
+        description: 'Plataforma integral de apoyo clínico y humano para cuidadores en casa en Chile, basada en guías oficiales (MINSAL, SENAMA y Ley 21.375). Incluye diagnóstico interactivo con hoja de ruta personalizada, monitor de síntomas ESAS-r con alertas y reporte médico, guía clínica, videoteca, bitácoras PDF, evaluación con constancia descargable, agenda en tiempo real, asistente clínico, autochequeo de desgaste y accesibilidad A+ / alto contraste.',
+        linkGithub: 'Ver código en GitHub',
+        linkLive: 'Ver Web'
+      },
       senatext: {
         title: 'SeñaText — Traductor LSCh a Texto',
         description: 'Plataforma web de accesibilidad digital para traducir Lengua de Señas Chilena (LSCh) a texto en mesones de CESFAM. Arquitectura de 3 capas con Edge Computing (MediaPipe JS + WebRTC), backend IA en FastAPI, Supabase (PostgreSQL + JWT/RBAC), Docker y pruebas automatizadas con Selenium. Rol: Scrum Master, Full Stack & QA.',
@@ -161,6 +167,12 @@ export const translations = {
     projects: {
       eyebrow: '// selected portfolio',
       title: 'Featured Projects',
+      redcuidar: {
+        title: 'RedCuidar — Home Care Clinical Platform',
+        description: 'Comprehensive clinical and human-centered platform supporting family caregivers in Chile, built on official guidelines (MINSAL, SENAMA, and Law 21.375). Features an interactive diagnostic with personalized roadmap, ESAS-r symptom monitor with alerts and medical reports, clinical guides, video library, PDF logs, downloadable certificate assessment, real-time scheduling, clinical assistant, caregiver burnout check, and A+ / high-contrast accessibility.',
+        linkGithub: 'View code on GitHub',
+        linkLive: 'View Website'
+      },
       senatext: {
         title: 'SeñaText — Chilean Sign Language to Text',
         description: 'Digital accessibility web platform translating Chilean Sign Language (LSCh) into real-time text for primary healthcare centers (CESFAM). 3-tier architecture with Edge Computing (MediaPipe JS + WebRTC), FastAPI AI backend, Supabase (PostgreSQL + JWT/RBAC), Docker, and Selenium automated testing. Role: Scrum Master, Full Stack & QA.',
