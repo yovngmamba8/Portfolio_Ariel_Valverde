@@ -78,7 +78,7 @@ import GitHubIcon from "./icons/GitHubIcon.astro";
       >
         <span data-i18n="hero.viewProjects">Ver Proyectos</span>
         <svg
-          class="w-4 h-4 text-text-secondary transition-transform duration-[160ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-y-0.5"
+          class="w-4 h-4 text-text-secondary transition-transform duration-160 ease-spring group-hover:translate-y-0.5"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -104,7 +104,7 @@ import GitHubIcon from "./icons/GitHubIcon.astro";
   <div data-motion="hero-media" class="lg:col-span-5 flex justify-center lg:justify-end" style="--stagger: 240ms">
     <div class="hero-float relative">
       <div
-        class="absolute -inset-1 rounded-[28px] bg-gradient-to-tr from-accent/35 via-transparent to-accent-qa/35 blur-md opacity-75 pointer-events-none"
+        class="absolute -inset-1 rounded-[28px] bg-linear-to-tr from-accent/35 via-transparent to-accent-qa/35 blur-md opacity-75 pointer-events-none"
         aria-hidden="true"
       ></div>
       <div

@@ -1,0 +1,198 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+
+const architecture = [
+  {
+    eyebrowKey: "senatextPage.a1.eyebrow",
+    eyebrow: "01 // EDGE COMPUTING & PRIVACIDAD",
+    titleKey: "senatextPage.a1.title",
+    title: "Captura Local con MediaPipe JS",
+    descKey: "senatextPage.a1.desc",
+    desc: "Frontend en React + Vite con vistas separadas para paciente, funcionario y administrador. Extrae coordenadas espaciales 3D (landmarks) localmente vía WebRTC y MediaPipe, protegiendo la privacidad sin enviar video crudo por la red.",
+  },
+  {
+    eyebrowKey: "senatextPage.a2.eyebrow",
+    eyebrow: "02 // INFERENCIA IA & BACKEND",
+    titleKey: "senatextPage.a2.title",
+    title: "API FastAPI + Deep Learning",
+    descKey: "senatextPage.a2.desc",
+    desc: "Backend en Python y FastAPI que recibe las coordenadas JSON, ejecuta la inferencia sobre el modelo LSTM / 1D-CNN entrenado en LSCh y aplica un umbral de confianza (Confidence Threshold) antes de mostrar el texto reconocido.",
+  },
+  {
+    eyebrowKey: "senatextPage.a3.eyebrow",
+    eyebrow: "03 // CLOUD, SCRUM & QA",
+    titleKey: "senatextPage.a3.title",
+    title: "Supabase, Docker y Pruebas Selenium",
+    descKey: "senatextPage.a3.desc",
+    desc: "Autenticación institucional con Supabase (PostgreSQL + JWT/RBAC), despliegue contenerizado con Docker y liderazgo como Scrum Master, Full Stack y QA con pruebas automatizadas y de rendimiento en Selenium.",
+  },
+];
+
+const techs = [
+  { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
+  { name: "FastAPI", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" },
+  { name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" },
+  { name: "Supabase", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" },
+  { name: "Docker", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" },
+  { name: "Selenium", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/selenium/selenium-original.svg" },
+  { name: "Tailwind", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
+];
+---
+
+<Layout title="SeñaText — Demostración en Video & Arquitectura | Ariel Valverde">
+  <Header />
+
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 space-y-14">
+    <!-- Breadcrumb volver + enlace en vivo -->
+    <div data-motion="hero" style="--stagger: 0ms" class="flex flex-wrap items-center justify-between gap-3">
+      <a
+        href="/#proyectos"
+        class="motion-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-bg-card border border-border text-sm font-medium text-text-secondary hover:text-text-primary hover:border-border-hover cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+        <span data-i18n="senatextPage.back">Volver a Proyectos</span>
+      </a>
+
+      <a
+        href="https://senatext.netlify.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="motion-btn btn-shimmer inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-sm font-semibold text-white cursor-pointer shadow-sm"
+      >
+        <span data-i18n="projects.senatext.linkLive">Ver Web</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+          ></path>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Encabezado Caso de Estudio -->
+    <section class="space-y-6">
+      <div data-motion="hero" style="--stagger: 60ms" class="flex flex-wrap items-center gap-2.5">
+        <span class="inline-flex items-center px-2.5 py-1 rounded-md border bg-accent-qa-soft text-accent-qa border-accent-qa/30 font-mono text-xs font-medium tracking-wide">
+          PROYECTO APT · FULL STACK · AI · QA
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-border bg-bg-card font-mono text-xs text-accent-qa">
+          <span class="status-dot w-1.5 h-1.5 rounded-full bg-accent-qa"></span>
+          LIVE
+        </span>
+      </div>
+
+      <h1
+        data-motion="hero"
+        style="--stagger: 120ms"
+        class="text-4xl sm:text-5xl font-bold tracking-tight text-text-primary leading-tight"
+        data-i18n="senatextPage.title"
+      >
+        SeñaText — Traductor de Lengua de Señas Chilena (LSCh) a Texto
+      </h1>
+
+      <p
+        data-motion="hero"
+        style="--stagger: 180ms"
+        class="text-base sm:text-lg text-text-secondary max-w-3xl leading-relaxed"
+        data-i18n="senatextPage.lead"
+      >
+        Prototipo web de accesibilidad digital desarrollado como Proyecto APT de Ingeniería en Informática (Duoc UC) para reducir la barrera comunicacional de personas sordas en mesones de atención primaria de salud (CESFAM). Mi rol abarcó Scrum Master, Desarrollo Full Stack y Aseguramiento de Calidad (QA).
+      </p>
+
+      <div data-motion="hero" style="--stagger: 240ms" class="flex flex-wrap items-center gap-2 pt-1">
+        {techs.map((tech) => (
+          <span class="motion-pill group/pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-bg-card border border-border text-xs text-text-secondary font-medium cursor-default">
+            <img
+              src={tech.icon}
+              alt={tech.name}
+              width="14"
+              height="14"
+              class="w-3.5 h-3.5 object-contain transition-transform duration-160 ease-spring group-hover/pill:scale-110 group-hover/pill:-rotate-6"
+            />
+            {tech.name}
+          </span>
+        ))}
+      </div>
+    </section>
+
+    <!-- Reproductor de Video Demostrativo -->
+    <section data-reveal class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-accent-qa" data-i18n="senatextPage.videoEyebrow">
+            // demostración funcional
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-text-primary tracking-tight mt-1" data-i18n="senatextPage.videoTitle">
+            Funcionamiento en Vivo de SeñaText
+          </h2>
+        </div>
+        <span class="font-mono text-xs text-text-muted" data-i18n="senatextPage.videoHint">
+          Vista Paciente ↔ Vista Funcionario
+        </span>
+      </div>
+
+      <div class="bg-bg-card border border-border rounded-2xl overflow-hidden shadow-xl">
+        <div class="px-5 py-3 border-b border-border bg-bg-body/60 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-400/80"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+          </div>
+          <span class="font-mono text-xs text-text-muted">senatext-demo.mp4</span>
+        </div>
+
+        <div class="bg-black flex items-center justify-center">
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            class="w-full max-h-140 aspect-video bg-black"
+          >
+            <source src="/projects/senatext-demo.mp4" type="video/mp4" />
+            Tu navegador no soporta la reproducción de video HTML5.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- Arquitectura en 3 Capas -->
+    <section class="space-y-6">
+      <div data-reveal>
+        <span class="font-mono text-xs uppercase tracking-widest text-accent" data-i18n="senatextPage.archEyebrow">
+          // arquitectura de 3 capas
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-text-primary tracking-tight mt-1" data-i18n="senatextPage.archTitle">
+          Cómo Funciona por Debajo
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {architecture.map((item, idx) => (
+          <div
+            data-reveal
+            class="motion-card bg-bg-card border border-border rounded-2xl p-6 hover:border-border-hover flex flex-col gap-3"
+            style={`--stagger: ${idx * 90}ms`}
+          >
+            <span class="font-mono text-xs text-accent-qa font-medium tracking-wider" data-i18n={item.eyebrowKey}>
+              {item.eyebrow}
+            </span>
+            <h3 class="text-lg font-bold text-text-primary tracking-tight" data-i18n={item.titleKey}>
+              {item.title}
+            </h3>
+            <p class="text-sm text-text-secondary leading-relaxed" data-i18n={item.descKey}>
+              {item.desc}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

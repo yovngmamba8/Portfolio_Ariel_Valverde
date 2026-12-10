@@ -10,7 +10,7 @@ interface TechItem {
 interface LogoConfig {
   src: string;
   alt: string;
-  variant?: "light" | "dark-fill" | "redcuidar";
+  variant?: "light" | "dark-fill" | "redcuidar" | "screenshot";
 }
 
 interface Props {
@@ -21,15 +21,20 @@ interface Props {
   category: string;
   accentVariant?: "cloud" | "qa" | "default";
   colSpan?: string;
+  layout?: "vertical" | "horizontal" | "banner";
+  revealDir?: "up" | "left" | "right";
   revealDelay?: number;
   logo?: LogoConfig;
   techs: TechItem[];
-  githubUrl: string;
-  githubLabel: string;
-  githubLabelKey: string;
+  githubUrl?: string;
+  githubLabel?: string;
+  githubLabelKey?: string;
   liveUrl?: string;
   liveLabel?: string;
   liveLabelKey?: string;
+  internalHref?: string;
+  internalLabel?: string;
+  internalLabelKey?: string;
 }
 
 const {
@@ -39,7 +44,9 @@ const {
   descriptionKey,
   category,
   accentVariant = "default",
-  colSpan = "md:col-span-3",
+  colSpan = "md:col-span-6",
+  layout = "vertical",
+  revealDir = "up",
   revealDelay = 0,
   logo,
   techs,
@@ -49,27 +56,46 @@ const {
   liveUrl,
   liveLabel,
   liveLabelKey,
+  internalHref,
+  internalLabel,
+  internalLabelKey,
 } = Astro.props;
 
 const badgeClasses =
   accentVariant === "qa"
     ? "bg-accent-qa-soft text-accent-qa border-accent-qa/30"
     : "bg-accent-soft text-accent border-accent/25";
+
+const isHorizontal = layout === "horizontal" && Boolean(logo);
+const isBanner = layout === "banner";
+const revealAttr = revealDir === "up" ? "" : revealDir;
 ---
 
 <article
-  data-reveal
-  class={`${colSpan} motion-card group flex flex-col ${logo ? "overflow-hidden" : "p-6"} bg-bg-card border border-border rounded-2xl hover:bg-bg-card-hover hover:border-border-hover shadow-sm hover:shadow-lg`}
+  data-reveal={revealAttr}
+  class={`${colSpan} motion-card group flex ${
+    isHorizontal
+      ? "flex-col md:flex-row overflow-hidden"
+      : isBanner
+        ? "flex-col md:flex-row md:items-center md:justify-between gap-6 p-6 sm:p-7"
+        : `flex-col ${logo ? "overflow-hidden" : "p-6"}`
+  } bg-bg-card border border-border rounded-2xl hover:bg-bg-card-hover hover:border-border-hover shadow-sm hover:shadow-lg`}
   style={`--stagger: ${revealDelay}ms`}
 >
   {logo && (
     <div
-      class={`w-full h-52 sm:h-56 shrink-0 flex items-center justify-center overflow-hidden border-b border-border ${
+      class={`bento-media shrink-0 flex items-center justify-center border-border ${
+        isHorizontal
+          ? "w-full md:w-72 lg:w-80 h-56 md:h-auto border-b md:border-b-0 md:border-r"
+          : "w-full h-48 sm:h-52 border-b"
+      } ${
         logo.variant === "redcuidar"
-          ? "bg-gradient-to-br from-[#091727] via-[#0d2f49] to-[#0a3b45]"
+          ? "bg-linear-to-br from-[#091727] via-[#0d2f49] to-[#0a3b45]"
           : logo.variant === "dark-fill"
-            ? "bg-gradient-to-b from-[#0e1f2e] to-[#031012]"
-            : "bg-white"
+            ? "bg-linear-to-b from-[#0e1f2e] to-[#031012]"
+            : logo.variant === "screenshot"
+              ? "bg-slate-900"
+              : "bg-white"
       }`}
     >
       <img
@@ -80,16 +106,18 @@ const badgeClasses =
         decoding="async"
         loading="lazy"
         class={
-          logo.variant === "light"
-            ? "h-full w-auto max-w-full object-contain p-3 transition-transform duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-            : "h-full w-auto max-w-full object-contain transition-transform duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+          logo.variant === "screenshot"
+            ? "w-full h-full object-cover object-top transition-transform duration-500 ease-out-expo group-hover:scale-105"
+            : logo.variant === "light"
+              ? "h-full w-auto max-w-full object-contain p-3 transition-transform duration-500 ease-out-expo group-hover:scale-105"
+              : "h-full w-auto max-w-full object-contain transition-transform duration-500 ease-out-expo group-hover:scale-105"
         }
       />
     </div>
   )}
 
-  <div class={logo ? "flex flex-col flex-1 p-6" : "flex flex-col flex-1"}>
-    <div class="flex items-center justify-between gap-2 mb-4">
+  <div class={isBanner ? "flex-1 space-y-3" : logo ? "flex flex-col flex-1 p-6 sm:p-7" : "flex flex-col flex-1"}>
+    <div class="flex items-center justify-between gap-2 mb-3">
       <span class={`inline-flex items-center px-2.5 py-1 rounded-md border font-mono text-[11px] font-medium tracking-wide ${badgeClasses}`}>
         {category}
       </span>
@@ -105,11 +133,11 @@ const badgeClasses =
       {title}
     </h3>
 
-    <p class="text-text-secondary text-sm leading-relaxed mb-6 flex-1" data-i18n={descriptionKey}>
+    <p class={`text-text-secondary text-sm leading-relaxed ${isBanner ? "max-w-2xl" : "mb-6 flex-1"}`} data-i18n={descriptionKey}>
       {description}
     </p>
 
-    <div class="flex flex-wrap items-center gap-2 mb-6">
+    <div class={`flex flex-wrap items-center gap-2 ${isBanner ? "pt-2" : "mb-6"}`}>
       {techs.map((tech) => (
         <span class="motion-pill group/pill inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-bg-body border border-border text-xs text-text-secondary font-medium cursor-default">
           <img
@@ -118,48 +146,89 @@ const badgeClasses =
             width="14"
             height="14"
             loading="lazy"
-            class={`w-3.5 h-3.5 object-contain transition-transform duration-[160ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/pill:scale-110 group-hover/pill:-rotate-6 ${tech.lightBg ? "bg-white rounded-xs p-0.5" : ""}`}
+            class={`w-3.5 h-3.5 object-contain transition-transform duration-160 ease-spring group-hover/pill:scale-110 group-hover/pill:-rotate-6 ${tech.lightBg ? "bg-white rounded-xs p-0.5" : ""}`}
           />
           {tech.name}
         </span>
       ))}
     </div>
 
-    <div class="flex flex-wrap items-center gap-4 pt-4 border-t border-border mt-auto">
+    {!isBanner && (githubUrl || liveUrl || internalHref) && (
+      <div class="flex flex-wrap items-center gap-4 pt-4 border-t border-border mt-auto">
+        {githubUrl && githubLabel && githubLabelKey && (
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-sm font-medium text-text-primary hover:text-accent transition-colors duration-160 cursor-pointer"
+          >
+            <GitHubIcon class="w-4 h-4" />
+            <span data-i18n={githubLabelKey}>{githubLabel}</span>
+          </a>
+        )}
+
+        {internalHref && internalLabel && internalLabelKey && (
+          <a
+            href={internalHref}
+            class={`group/link inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-hover transition-colors duration-160 cursor-pointer ${liveUrl ? "" : "ml-auto"}`}
+          >
+            <span data-i18n={internalLabelKey}>{internalLabel}</span>
+            <svg
+              class="w-4 h-4 transition-transform duration-160 ease-spring group-hover/link:translate-x-1"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M14 5l7 7m0 0l-7 7m7-7H3"
+              ></path>
+            </svg>
+          </a>
+        )}
+
+        {liveUrl && liveLabel && liveLabelKey && (
+          <a
+            href={liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group/link inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover transition-colors duration-160 cursor-pointer ml-auto"
+          >
+            <span data-i18n={liveLabelKey}>{liveLabel}</span>
+            <svg
+              class="w-4 h-4 transition-transform duration-160 ease-spring group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+              ></path>
+            </svg>
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+
+  {isBanner && githubUrl && githubLabel && githubLabelKey && (
+    <div class="shrink-0 flex items-center md:pl-6 md:border-l md:border-border">
       <a
         href={githubUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 text-sm font-medium text-text-primary hover:text-accent transition-colors duration-[160ms] cursor-pointer"
+        class="motion-btn inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-bg-body border border-border text-sm font-medium text-text-primary hover:text-accent hover:border-border-hover cursor-pointer"
       >
         <GitHubIcon class="w-4 h-4" />
         <span data-i18n={githubLabelKey}>{githubLabel}</span>
       </a>
-
-      {liveUrl && liveLabel && liveLabelKey && (
-        <a
-          href={liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group/link inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover transition-colors duration-[160ms] cursor-pointer ml-auto"
-        >
-          <span data-i18n={liveLabelKey}>{liveLabel}</span>
-          <svg
-            class="w-4 h-4 transition-transform duration-[160ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-            ></path>
-          </svg>
-        </a>
-      )}
     </div>
-  </div>
+  )}
 </article>

@@ -1,0 +1,143 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import AutoPartsGallery from "../../components/AutoPartsGallery.astro";
+import Footer from "../../components/Footer.astro";
+
+const highlights = [
+  {
+    eyebrowKey: "autopartsPage.h1.eyebrow",
+    eyebrow: "01 // CATÁLOGO & STOCK",
+    titleKey: "autopartsPage.h1.title",
+    title: "Búsqueda y Control en Tiempo Real",
+    descKey: "autopartsPage.h1.desc",
+    desc: "Catálogo organizado por categorías automotrices (frenos, suspensión, electricidad, accesorios) con buscador instantáneo, código SKU, marca y descuento automático de inventario al comprar.",
+  },
+  {
+    eyebrowKey: "autopartsPage.h2.eyebrow",
+    eyebrow: "02 // PAGOS REALES",
+    titleKey: "autopartsPage.h2.title",
+    title: "Integración con Mercado Pago",
+    descKey: "autopartsPage.h2.desc",
+    desc: "Checkout conectado a la API de Mercado Pago con generación de preferencia de pago, redirección segura, validación de pago acreditado y comprobante de compra.",
+  },
+  {
+    eyebrowKey: "autopartsPage.h3.eyebrow",
+    eyebrow: "03 // ARQUITECTURA & QA",
+    titleKey: "autopartsPage.h3.title",
+    title: "Backend Django + Pruebas Automatizadas",
+    descKey: "autopartsPage.h3.desc",
+    desc: "Autenticación de usuarios, roles diferenciados (cliente / administrador), panel de gestión CRUD y respaldo mediante un plan de pruebas automatizadas con Selenium y Pytest.",
+  },
+];
+
+const techs = [
+  { name: "Django", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg", lightBg: true },
+  { name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" },
+  { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
+  { name: "CSS3", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" },
+  { name: "Selenium", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/selenium/selenium-original.svg" },
+  { name: "Pytest", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytest/pytest-plain.svg" },
+];
+---
+
+<Layout title="AutoParts E-commerce | Caso de Estudio & Galería · Ariel Valverde">
+  <Header />
+
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 space-y-14">
+    <!-- Breadcrumb volver -->
+    <div data-motion="hero" style="--stagger: 0ms">
+      <a
+        href="/#proyectos"
+        class="motion-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-bg-card border border-border text-sm font-medium text-text-secondary hover:text-text-primary hover:border-border-hover cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+        <span data-i18n="autopartsPage.back">Volver a Proyectos</span>
+      </a>
+    </div>
+
+    <!-- Encabezado Caso de Estudio -->
+    <section class="space-y-6">
+      <div data-motion="hero" style="--stagger: 60ms" class="flex flex-wrap items-center gap-2.5">
+        <span class="inline-flex items-center px-2.5 py-1 rounded-md border bg-accent-soft text-accent border-accent/25 font-mono text-xs font-medium tracking-wide">
+          CASE STUDY · E-COMMERCE · DJANGO
+        </span>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-md border bg-accent-qa-soft text-accent-qa border-accent-qa/30 font-mono text-xs font-medium tracking-wide">
+          MERCADO PAGO API
+        </span>
+      </div>
+
+      <h1
+        data-motion="hero"
+        style="--stagger: 120ms"
+        class="text-4xl sm:text-5xl font-bold tracking-tight text-text-primary leading-tight"
+        data-i18n="autopartsPage.title"
+      >
+        AutoParts — Plataforma E-commerce de Repuestos Automotrices
+      </h1>
+
+      <p
+        data-motion="hero"
+        style="--stagger: 180ms"
+        class="text-base sm:text-lg text-text-secondary max-w-3xl leading-relaxed"
+        data-i18n="autopartsPage.lead"
+      >
+        Aplicación web full stack desarrollada en Django para la comercialización de repuestos y accesorios automotrices. El sistema cubre el ciclo completo de compra online: exploración de catálogo con filtros, control dinámico de stock por SKU, carrito persistente, autenticación de clientes, pago real mediante la API de Mercado Pago y panel administrativo para la gestión de inventario y pedidos.
+      </p>
+
+      <div data-motion="hero" style="--stagger: 240ms" class="flex flex-wrap items-center gap-2 pt-1">
+        {techs.map((tech) => (
+          <span class="motion-pill group/pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-bg-card border border-border text-xs text-text-secondary font-medium cursor-default">
+            <img
+              src={tech.icon}
+              alt={tech.name}
+              width="14"
+              height="14"
+              class={`w-3.5 h-3.5 object-contain transition-transform duration-160 ease-spring group-hover/pill:scale-110 group-hover/pill:-rotate-6 ${tech.lightBg ? "bg-white rounded-xs p-0.5" : ""}`}
+            />
+            {tech.name}
+          </span>
+        ))}
+      </div>
+    </section>
+
+    <!-- Carrusel interactivo de capturas -->
+    <AutoPartsGallery />
+
+    <!-- Detalles de Arquitectura y Funcionalidades -->
+    <section class="space-y-6">
+      <div data-reveal>
+        <span class="font-mono text-xs uppercase tracking-widest text-accent" data-i18n="autopartsPage.archEyebrow">
+          // arquitectura & alcance
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-text-primary tracking-tight mt-1" data-i18n="autopartsPage.archTitle">
+          Módulos Principales del Sistema
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {highlights.map((item, idx) => (
+          <div
+            data-reveal
+            class="motion-card bg-bg-card border border-border rounded-2xl p-6 hover:border-border-hover flex flex-col gap-3"
+            style={`--stagger: ${idx * 90}ms`}
+          >
+            <span class="font-mono text-xs text-accent font-medium tracking-wider" data-i18n={item.eyebrowKey}>
+              {item.eyebrow}
+            </span>
+            <h3 class="text-lg font-bold text-text-primary tracking-tight" data-i18n={item.titleKey}>
+              {item.title}
+            </h3>
+            <p class="text-sm text-text-secondary leading-relaxed" data-i18n={item.descKey}>
+              {item.desc}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

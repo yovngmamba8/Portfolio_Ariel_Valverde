@@ -2,6 +2,7 @@
 import ProjectCard from "./projectcards/ProjectCard.astro";
 
 const projects = [
+  // Fila 1 — Col-12 Hero Horizontal Showcase
   {
     title: "RedCuidar — Plataforma de Apoyo Clínico",
     titleKey: "projects.redcuidar.title",
@@ -10,7 +11,10 @@ const projects = [
     descriptionKey: "projects.redcuidar.description",
     category: "DESTACADO · HEALTH TECH · ASTRO",
     accentVariant: "cloud" as const,
-    colSpan: "md:col-span-3",
+    colSpan: "md:col-span-12",
+    layout: "horizontal" as const,
+    revealDir: "up" as const,
+    revealDelay: 0,
     logo: {
       src: "/projects/redcuidar-logo.svg",
       alt: "Logo de RedCuidar",
@@ -21,13 +25,11 @@ const projects = [
       { name: "Tailwind", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
       { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
     ],
-    githubUrl: "https://github.com/yovngmamba8/RedCuidar",
-    githubLabel: "Ver código en GitHub",
-    githubLabelKey: "projects.redcuidar.linkGithub",
     liveUrl: "https://redcuidar.cl/",
     liveLabel: "Ver Web",
     liveLabelKey: "projects.redcuidar.linkLive",
   },
+  // Fila 2 — Asimétrica 7 + 5
   {
     title: "SeñaText — Traductor LSCh a Texto",
     titleKey: "projects.senatext.title",
@@ -36,7 +38,10 @@ const projects = [
     descriptionKey: "projects.senatext.description",
     category: "DESTACADO · FULL STACK · AI · QA",
     accentVariant: "qa" as const,
-    colSpan: "md:col-span-3",
+    colSpan: "md:col-span-7",
+    layout: "vertical" as const,
+    revealDir: "left" as const,
+    revealDelay: 0,
     logo: {
       src: "/projects/senatext-logo.jpg",
       alt: "Logo de SeñaText",
@@ -50,9 +55,9 @@ const projects = [
       { name: "Selenium", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/selenium/selenium-original.svg" },
       { name: "Tailwind", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
     ],
-    githubUrl: "https://github.com/mtynnn/senatext",
-    githubLabel: "Ver código en GitHub",
-    githubLabelKey: "projects.senatext.linkGithub",
+    internalHref: "/proyectos/senatext",
+    internalLabel: "Ver video demo",
+    internalLabelKey: "projects.senatext.linkDemo",
     liveUrl: "https://senatext.netlify.app/",
     liveLabel: "Ver Web",
     liveLabelKey: "projects.senatext.linkLive",
@@ -65,7 +70,10 @@ const projects = [
     descriptionKey: "projects.encintadosGabriela.description",
     category: "FULL STACK · CLOUDFLARE",
     accentVariant: "cloud" as const,
-    colSpan: "md:col-span-3",
+    colSpan: "md:col-span-5",
+    layout: "vertical" as const,
+    revealDir: "right" as const,
+    revealDelay: 100,
     logo: {
       src: "/projects/encintados-logo.jpg",
       alt: "Logo de Encintados Gabriela Studio",
@@ -77,13 +85,11 @@ const projects = [
       { name: "Vite", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" },
       { name: "Tailwind", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
     ],
-    githubUrl: "https://github.com/yovngmamba8/Encintados-Gabriela-Studio",
-    githubLabel: "Ver código en GitHub",
-    githubLabelKey: "projects.encintadosGabriela.linkGithub",
     liveUrl: "https://encintados-gabriela-studio.arielvalverde-pa.workers.dev/",
     liveLabel: "Ver Web",
     liveLabelKey: "projects.encintadosGabriela.linkLive",
   },
+  // Fila 3 — Asimétrica invertida 5 + 7
   {
     title: "Finanzas Personales - PWA (Demo)",
     titleKey: "projects.finance.title",
@@ -92,7 +98,10 @@ const projects = [
     descriptionKey: "projects.finance.description",
     category: "DEMO · FULL STACK · SUPABASE",
     accentVariant: "cloud" as const,
-    colSpan: "md:col-span-3",
+    colSpan: "md:col-span-5",
+    layout: "vertical" as const,
+    revealDir: "left" as const,
+    revealDelay: 0,
     logo: {
       src: "/projects/finanzas-logo.webp",
       alt: "Logo de Finanzas Personales PWA",
@@ -104,9 +113,6 @@ const projects = [
       { name: "Vite", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" },
       { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
     ],
-    githubUrl: "https://github.com/yovngmamba8/finanzas-app",
-    githubLabel: "Ver código en GitHub",
-    githubLabelKey: "projects.finance.linkGithub",
     liveUrl: "https://finanzas-app-two-kappa.vercel.app",
     liveLabel: "Ver Demo",
     liveLabelKey: "projects.finance.linkLive",
@@ -115,29 +121,41 @@ const projects = [
     title: "AutoParts - E-commerce",
     titleKey: "projects.autoparts.title",
     description:
-      "Plataforma e-commerce de repuestos automotrices con carrito de compras, autenticación de usuarios y panel de administración.",
+      "Plataforma e-commerce de repuestos automotrices en Django con catálogo filtrable, carrito, autenticación, integración de pagos con Mercado Pago y panel administrativo.",
     descriptionKey: "projects.autoparts.description",
-    category: "BACKEND · DJANGO",
+    category: "CASE STUDY · BACKEND · DJANGO",
     accentVariant: "default" as const,
-    colSpan: "md:col-span-2",
+    colSpan: "md:col-span-7",
+    layout: "vertical" as const,
+    revealDir: "right" as const,
+    revealDelay: 100,
+    logo: {
+      src: "/projects/autoparts/01-home.webp",
+      alt: "Vista previa de AutoParts E-commerce",
+      variant: "screenshot" as const,
+    },
     techs: [
       { name: "Django", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg", lightBg: true },
       { name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" },
       { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
     ],
-    githubUrl: "https://github.com/yovngmamba8/autoparts",
-    githubLabel: "Ver código en GitHub",
-    githubLabelKey: "projects.autoparts.link",
+    internalHref: "/proyectos/autoparts",
+    internalLabel: "Ver galería y detalles",
+    internalLabelKey: "projects.autoparts.linkGallery",
   },
+  // Fila 4 — Col-12 Banner Técnico QA
   {
     title: "QA AutoParts - Plan de Pruebas",
     titleKey: "projects.qaAutoparts.title",
     description:
-      "Plan de pruebas integral para la plataforma AutoParts, incluyendo pruebas funcionales, de rendimiento y seguridad.",
+      "Plan de pruebas integral para la plataforma AutoParts, incluyendo pruebas funcionales automatizadas, de rendimiento y seguridad.",
     descriptionKey: "projects.qaAutoparts.description",
-    category: "QA AUTOMATION",
+    category: "QA AUTOMATION · SELENIUM & PYTEST",
     accentVariant: "qa" as const,
-    colSpan: "md:col-span-2",
+    colSpan: "md:col-span-12",
+    layout: "banner" as const,
+    revealDir: "up" as const,
+    revealDelay: 0,
     techs: [
       { name: "Selenium", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/selenium/selenium-original.svg" },
       { name: "Pytest", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytest/pytest-plain.svg" },
@@ -146,24 +164,6 @@ const projects = [
     githubUrl: "https://github.com/yovngmamba8/plan-pruebas-autoparts",
     githubLabel: "Ver Documentación",
     githubLabelKey: "projects.qaAutoparts.link",
-  },
-  {
-    title: "Portfolio Web Personal",
-    titleKey: "projects.portfolio.title",
-    description:
-      "Portfolio profesional construido con Astro y Tailwind CSS. Arquitectura estática ultrarrápida con diseño Bento Grid.",
-    descriptionKey: "projects.portfolio.description",
-    category: "ASTRO · PERFORMANCE",
-    accentVariant: "default" as const,
-    colSpan: "md:col-span-2",
-    techs: [
-      { name: "Astro", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/astro/astro-original.svg", lightBg: true },
-      { name: "Tailwind", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
-      { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
-    ],
-    githubUrl: "https://github.com/yovngmamba8/Portfolio_Ariel_Valverde",
-    githubLabel: "Ver código en GitHub",
-    githubLabelKey: "projects.portfolio.link",
   },
 ];
 ---
@@ -181,12 +181,9 @@ const projects = [
     </h2>
   </div>
 
-  <div class="grid grid-cols-1 md:grid-cols-6 gap-6">
-    {projects.map((project, idx) => (
-      <ProjectCard
-        {...project}
-        revealDelay={idx < 4 ? (idx % 2) * 100 : (idx - 4) * 90}
-      />
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+    {projects.map((project) => (
+      <ProjectCard {...project} />
     ))}
   </div>
 </section>

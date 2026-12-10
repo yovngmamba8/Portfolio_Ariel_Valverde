@@ -5,6 +5,7 @@ export const translations = {
       stack: 'Stack',
       projects: 'Proyectos',
       about: 'Sobre Mí',
+      certificates: 'Certificados',
       contact: 'Contáctame'
     },
     hero: {
@@ -46,22 +47,18 @@ export const translations = {
         title: 'SeñaText — Traductor LSCh a Texto',
         description: 'Plataforma web de accesibilidad digital para traducir Lengua de Señas Chilena (LSCh) a texto en mesones de CESFAM. Arquitectura de 3 capas con Edge Computing (MediaPipe JS + WebRTC), backend IA en FastAPI, Supabase (PostgreSQL + JWT/RBAC), Docker y pruebas automatizadas con Selenium. Rol: Scrum Master, Full Stack & QA.',
         linkGithub: 'Ver código en GitHub',
+        linkDemo: 'Ver video demo',
         linkLive: 'Ver Web'
       },
       autoparts: {
         title: 'AutoParts - E-commerce',
-        description: 'Plataforma e-commerce de repuestos automotrices con carrito de compras, autenticación de usuarios y panel de administración.',
-        link: 'Ver código en GitHub'
+        description: 'Plataforma e-commerce de repuestos automotrices en Django con catálogo filtrable, carrito, autenticación, integración de pagos con Mercado Pago y panel administrativo.',
+        linkGallery: 'Ver galería y detalles'
       },
       qaAutoparts: {
         title: 'QA AutoParts - Plan de Pruebas',
         description: 'Plan de pruebas integral para la plataforma AutoParts, incluyendo pruebas funcionales, de rendimiento y seguridad.',
         link: 'Ver Documentación'
-      },
-      portfolio: {
-        title: 'Portfolio Web Personal',
-        description: 'Portfolio profesional construido con Astro y Tailwind CSS. Arquitectura estática ultrarrápida con diseño Bento Grid.',
-        link: 'Ver código en GitHub'
       },
       finance: {
         title: 'Finanzas Personales - PWA (Demo)',
@@ -74,6 +71,84 @@ export const translations = {
         description: 'Plataforma web de catálogo y cotización para estudio de regalos y recuerdos personalizados hechos a mano. Incluye catálogo interactivo, detalles de productos y cotizador directo a WhatsApp.',
         linkGithub: 'Ver código en GitHub',
         linkLive: 'Ver Web'
+      }
+    },
+    senatextPage: {
+      back: 'Volver a Proyectos',
+      title: 'SeñaText — Traductor de Lengua de Señas Chilena (LSCh) a Texto',
+      lead: 'Prototipo web de accesibilidad digital desarrollado como Proyecto APT de Ingeniería en Informática (Duoc UC) para reducir la barrera comunicacional de personas sordas en mesones de atención primaria de salud (CESFAM). Mi rol abarcó Scrum Master, Desarrollo Full Stack y Aseguramiento de Calidad (QA).',
+      videoEyebrow: '// demostración funcional',
+      videoTitle: 'Funcionamiento en Vivo de SeñaText',
+      videoHint: 'Vista Paciente ↔ Vista Funcionario',
+      archEyebrow: '// arquitectura de 3 capas',
+      archTitle: 'Cómo Funciona por Debajo',
+      a1: {
+        eyebrow: '01 // EDGE COMPUTING & PRIVACIDAD',
+        title: 'Captura Local con MediaPipe JS',
+        desc: 'Frontend en React + Vite con vistas separadas para paciente, funcionario y administrador. Extrae coordenadas espaciales 3D (landmarks) localmente vía WebRTC y MediaPipe, protegiendo la privacidad sin enviar video crudo por la red.'
+      },
+      a2: {
+        eyebrow: '02 // INFERENCIA IA & BACKEND',
+        title: 'API FastAPI + Deep Learning',
+        desc: 'Backend en Python y FastAPI que recibe las coordenadas JSON, ejecuta la inferencia sobre el modelo LSTM / 1D-CNN entrenado en LSCh y aplica un umbral de confianza (Confidence Threshold) antes de mostrar el texto reconocido.'
+      },
+      a3: {
+        eyebrow: '03 // CLOUD, SCRUM & QA',
+        title: 'Supabase, Docker y Pruebas Selenium',
+        desc: 'Autenticación institucional con Supabase (PostgreSQL + JWT/RBAC), despliegue contenerizado con Docker y liderazgo como Scrum Master, Full Stack y QA con pruebas automatizadas y de rendimiento en Selenium.'
+      }
+    },
+    autopartsPage: {
+      back: 'Volver a Proyectos',
+      title: 'AutoParts — Plataforma E-commerce de Repuestos Automotrices',
+      lead: 'Aplicación web full stack desarrollada en Django para la comercialización de repuestos y accesorios automotrices. El sistema cubre el ciclo completo de compra online: exploración de catálogo con filtros, control dinámico de stock por SKU, carrito persistente, autenticación de clientes, pago real mediante la API de Mercado Pago y panel administrativo para la gestión de inventario y pedidos.',
+      archEyebrow: '// arquitectura & alcance',
+      archTitle: 'Módulos Principales del Sistema',
+      h1: {
+        eyebrow: '01 // CATÁLOGO & STOCK',
+        title: 'Búsqueda y Control en Tiempo Real',
+        desc: 'Catálogo organizado por categorías automotrices (frenos, suspensión, electricidad, accesorios) con buscador instantáneo, código SKU, marca y descuento automático de inventario al comprar.'
+      },
+      h2: {
+        eyebrow: '02 // PAGOS REALES',
+        title: 'Integración con Mercado Pago',
+        desc: 'Checkout conectado a la API de Mercado Pago con generación de preferencia de pago, redirección segura, validación de pago acreditado y comprobante de compra.'
+      },
+      h3: {
+        eyebrow: '03 // ARQUITECTURA & QA',
+        title: 'Backend Django + Pruebas Automatizadas',
+        desc: 'Autenticación de usuarios, roles diferenciados (cliente / administrador), panel de gestión CRUD y respaldo mediante un plan de pruebas automatizadas con Selenium y Pytest.'
+      }
+    },
+    autopartsGallery: {
+      eyebrow: '// galería · e-commerce',
+      title: 'AutoParts — Recorrido Visual',
+      subtitle: 'Capturas del flujo completo del e-commerce en Django: desde el catálogo y detalle de repuestos hasta el pago acreditado con Mercado Pago.',
+      slides: {
+        s1: {
+          title: 'Portada & Navegación',
+          caption: 'Página principal con banner promocional, categorías de repuestos y sesión de usuario.'
+        },
+        s2: {
+          title: 'Catálogo & Buscador',
+          caption: 'Búsqueda en tiempo real por nombre o categoría y acceso rápido para agregar al carrito.'
+        },
+        s3: {
+          title: 'Detalle de Producto',
+          caption: 'Ficha técnica con código, marca, control de stock en vivo y selector de cantidad.'
+        },
+        s4: {
+          title: 'Autenticación de Usuarios',
+          caption: 'Flujo de inicio de sesión y registro de cuentas para clientes de la tienda.'
+        },
+        s5: {
+          title: 'Resumen & Checkout',
+          caption: 'Resumen de compra con totales e integración directa con la pasarela Mercado Pago.'
+        },
+        s6: {
+          title: 'Confirmación de Pago',
+          caption: 'Flujo completo de pago acreditado y comprobante validado mediante Mercado Pago.'
+        }
       }
     },
     about: {
@@ -128,6 +203,25 @@ export const translations = {
     footer: {
       echo: 'echo "Built with Astro & Tailwind"',
       copyright: 'Ariel Valverde. Todos los derechos reservados.'
+    },
+    certificates: {
+      eyebrow: '// certificaciones & cursos',
+      title: 'Certificados',
+      verified: 'Certificado Oficial',
+      item1: {
+        tag: 'IA Generativa',
+        date: 'Dic 2026 · 36 hrs',
+        title: 'Usando la IA Generativa',
+        issuer: 'Instituto Profesional Duoc UC',
+        description: 'Certificación oficial de 36 horas acreditada por la Vicerrectoría Académica de Duoc UC, enfocada en el uso práctico y estratégico de herramientas de Inteligencia Artificial Generativa aplicadas a productividad y desarrollo.'
+      },
+      item2: {
+        tag: 'Ciberseguridad',
+        date: 'Oct 2022',
+        title: 'Cybersecurity Essentials',
+        issuer: 'Cisco Networking Academy',
+        description: 'Fundamentos de ciberseguridad, protección de redes, confidencialidad, integridad y disponibilidad de sistemas, mitigación de amenazas y buenas prácticas de defensa en infraestructura tecnológica.'
+      }
     }
   },
   en: {
@@ -136,6 +230,7 @@ export const translations = {
       stack: 'Stack',
       projects: 'Projects',
       about: 'About Me',
+      certificates: 'Certificates',
       contact: 'Contact Me'
     },
     hero: {
@@ -177,22 +272,18 @@ export const translations = {
         title: 'SeñaText — Chilean Sign Language to Text',
         description: 'Digital accessibility web platform translating Chilean Sign Language (LSCh) into real-time text for primary healthcare centers (CESFAM). 3-tier architecture with Edge Computing (MediaPipe JS + WebRTC), FastAPI AI backend, Supabase (PostgreSQL + JWT/RBAC), Docker, and Selenium automated testing. Role: Scrum Master, Full Stack & QA.',
         linkGithub: 'View code on GitHub',
+        linkDemo: 'Watch video demo',
         linkLive: 'View Website'
       },
       autoparts: {
         title: 'AutoParts - E-commerce',
-        description: 'Automotive spare parts e-commerce platform with shopping cart, user authentication, and admin panel.',
-        link: 'View code on GitHub'
+        description: 'Django automotive spare parts e-commerce platform with filterable catalog, cart, authentication, Mercado Pago checkout integration, and admin panel.',
+        linkGallery: 'View gallery & details'
       },
       qaAutoparts: {
         title: 'QA AutoParts - Test Plan',
         description: 'Comprehensive test plan for the AutoParts platform, including functional, performance, and security testing.',
         link: 'View Documentation'
-      },
-      portfolio: {
-        title: 'Personal Web Portfolio',
-        description: 'Professional portfolio built with Astro and Tailwind CSS. Ultra-fast static architecture with a Bento Grid design.',
-        link: 'View code on GitHub'
       },
       finance: {
         title: 'Personal Finance - PWA (Demo)',
@@ -205,6 +296,84 @@ export const translations = {
         description: 'Showcase and quote requesting web platform for a handmade personalized gifts studio. Features interactive catalog, product details, and direct WhatsApp quote calculator.',
         linkGithub: 'View code on GitHub',
         linkLive: 'View Website'
+      }
+    },
+    senatextPage: {
+      back: 'Back to Projects',
+      title: 'SeñaText — Chilean Sign Language (LSCh) to Text Translator',
+      lead: 'Digital accessibility web prototype built as a Computer Engineering Capstone Project (Duoc UC) to reduce communication barriers for deaf patients at primary healthcare reception desks (CESFAM). My role covered Scrum Master, Full Stack Development, and Quality Assurance (QA).',
+      videoEyebrow: '// functional demo',
+      videoTitle: 'SeñaText Live Walkthrough',
+      videoHint: 'Patient View ↔ Staff View',
+      archEyebrow: '// 3-tier architecture',
+      archTitle: 'Under the Hood',
+      a1: {
+        eyebrow: '01 // EDGE COMPUTING & PRIVACY',
+        title: 'Local Capture with MediaPipe JS',
+        desc: 'React + Vite frontend with dedicated patient, staff, and admin views. Extracts 3D spatial landmarks locally via WebRTC and MediaPipe, preserving patient privacy without streaming raw video over the network.'
+      },
+      a2: {
+        eyebrow: '02 // AI INFERENCE & BACKEND',
+        title: 'FastAPI + Deep Learning',
+        desc: 'Python and FastAPI backend receiving landmark JSON coordinates, running inference on an LSTM / 1D-CNN model trained on LSCh signs, and applying a Confidence Threshold before displaying recognized words.'
+      },
+      a3: {
+        eyebrow: '03 // CLOUD, SCRUM & QA',
+        title: 'Supabase, Docker & Selenium QA',
+        desc: 'Institutional authentication with Supabase (PostgreSQL + JWT/RBAC), Dockerized deployment, and leadership as Scrum Master, Full Stack developer, and QA engineer with Selenium automated and performance tests.'
+      }
+    },
+    autopartsPage: {
+      back: 'Back to Projects',
+      title: 'AutoParts — Automotive Spare Parts E-commerce Platform',
+      lead: 'Full-stack Django web application built for selling automotive spare parts and accessories. The platform covers the complete online shopping flow: filterable product catalog, dynamic SKU stock control, persistent shopping cart, customer authentication, real payment integration via Mercado Pago API, and an admin panel for inventory and order management.',
+      archEyebrow: '// architecture & scope',
+      archTitle: 'Core System Modules',
+      h1: {
+        eyebrow: '01 // CATALOG & STOCK',
+        title: 'Real-Time Search & Inventory',
+        desc: 'Catalog organized by automotive categories (brakes, suspension, electrical, accessories) with instant search, SKU codes, brand details, and automatic inventory deduction on purchase.'
+      },
+      h2: {
+        eyebrow: '02 // REAL PAYMENTS',
+        title: 'Mercado Pago Integration',
+        desc: 'Checkout connected to the Mercado Pago API with payment preference generation, secure redirect flow, approved payment verification, and receipt confirmation.'
+      },
+      h3: {
+        eyebrow: '03 // ARCHITECTURE & QA',
+        title: 'Django Backend + Automated QA',
+        desc: 'User authentication, customer/admin roles, CRUD management dashboard, and end-to-end quality coverage backed by Selenium and Pytest automated test suites.'
+      }
+    },
+    autopartsGallery: {
+      eyebrow: '// gallery · e-commerce',
+      title: 'AutoParts — Visual Walkthrough',
+      subtitle: 'Screenshots of the complete Django e-commerce flow: from product catalog and detail views to verified Mercado Pago checkout.',
+      slides: {
+        s1: {
+          title: 'Homepage & Navigation',
+          caption: 'Main storefront featuring promotional hero banner, spare part categories, and user session.'
+        },
+        s2: {
+          title: 'Catalog & Search',
+          caption: 'Real-time search by product name or category with quick add-to-cart actions.'
+        },
+        s3: {
+          title: 'Product Detail',
+          caption: 'Technical sheet with SKU, brand, live stock availability, and quantity selector.'
+        },
+        s4: {
+          title: 'User Authentication',
+          caption: 'Login and customer account registration flow for storefront shoppers.'
+        },
+        s5: {
+          title: 'Cart Summary & Checkout',
+          caption: 'Order summary with totals and direct Mercado Pago payment gateway integration.'
+        },
+        s6: {
+          title: 'Payment Confirmation',
+          caption: 'End-to-end approved payment flow and receipt validated via Mercado Pago.'
+        }
       }
     },
     about: {
@@ -259,6 +428,25 @@ export const translations = {
     footer: {
       echo: 'echo "Built with Astro & Tailwind"',
       copyright: 'Ariel Valverde. All rights reserved.'
+    },
+    certificates: {
+      eyebrow: '// certifications & courses',
+      title: 'Certificates',
+      verified: 'Official Certificate',
+      item1: {
+        tag: 'Generative AI',
+        date: 'Dec 2026 · 36 hrs',
+        title: 'Using Generative AI',
+        issuer: 'Instituto Profesional Duoc UC',
+        description: 'Official 36-hour certification accredited by Duoc UC Academic Vice-Rectory, focused on the practical and strategic application of Generative AI tools for productivity and software development.'
+      },
+      item2: {
+        tag: 'Cybersecurity',
+        date: 'Oct 2022',
+        title: 'Cybersecurity Essentials',
+        issuer: 'Cisco Networking Academy',
+        description: 'Core cybersecurity principles, network protection, confidentiality, integrity, and availability (CIA), threat mitigation, and defensive best practices across IT infrastructure.'
+      }
     }
   }
 };
