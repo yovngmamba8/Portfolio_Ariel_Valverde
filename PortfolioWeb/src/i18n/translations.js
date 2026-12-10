@@ -221,6 +221,13 @@ export const translations = {
         title: 'Cybersecurity Essentials',
         issuer: 'Cisco Networking Academy',
         description: 'Fundamentos de ciberseguridad, protección de redes, confidencialidad, integridad y disponibilidad de sistemas, mitigación de amenazas y buenas prácticas de defensa en infraestructura tecnológica.'
+      },
+      item3: {
+        tag: 'Ciberseguridad',
+        date: 'Dic 2026',
+        title: 'Introducción a Ciberseguridad',
+        issuer: 'Cisco Networking Academy',
+        description: 'Certificación oficial sobre amenazas cibernéticas, protección de datos y privacidad en línea, vulnerabilidades comunes y defensa de organizaciones en entornos digitales modernos.'
       }
     }
   },
@@ -446,6 +453,13 @@ export const translations = {
         title: 'Cybersecurity Essentials',
         issuer: 'Cisco Networking Academy',
         description: 'Core cybersecurity principles, network protection, confidentiality, integrity, and availability (CIA), threat mitigation, and defensive best practices across IT infrastructure.'
+      },
+      item3: {
+        tag: 'Cybersecurity',
+        date: 'Dec 2026',
+        title: 'Introduction to Cybersecurity',
+        issuer: 'Cisco Networking Academy',
+        description: 'Official certification covering cyber threats, online data protection and privacy, common vulnerabilities, and organizational defense in modern digital environments.'
       }
     }
   }
